@@ -186,10 +186,14 @@
 .footer-yt-link.hidden{display:none!important}
 
 
-.unified-prog-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;margin:10px 0;border-radius:12px;border:1px solid rgba(212,175,55,.45);background:rgba(15,23,42,.92);color:#f8e8b0}
+.unified-prog-box{display:flex;flex-direction:column;gap:8px;padding:10px 14px;margin:10px 0;border-radius:14px;border:1.5px solid #d4af37;background:#131d36;color:#e6d59a}
 .unified-prog-box.bottom{margin:14px 0 6px}
-.up-label{font-size:13px;font-weight:700;color:#d8c68b}
-.up-val{font-size:14px;font-weight:800;color:#f5d061}
+.up-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.up-label{font-size:13px;font-weight:700;color:#e6d59a}
+.up-val{font-size:13.5px;font-weight:800;color:#f5d061}
+.up-chips{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.up-chip{min-width:28px;height:26px;padding:0 7px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;border:1.5px solid #3b4d78;background:#1c294a;color:#9aa8c7}
+.up-chip.on{background:#d4af37;border-color:#f5d061;color:#0f172a}
 
 </style>
 <link rel="manifest" href="manifest.json">
@@ -290,8 +294,8 @@
   </div>
 
   <div class="unified-prog-box" id="progBoxTop">
-    <span class="up-label">학습 진행률</span>
-    <span class="up-val" id="progText">0 / 8 (0%)</span>
+    <div class="up-head"><span class="up-label">학습 진행률</span><span class="up-val" id="progText">0 / 8 (0%)</span></div>
+    <div class="up-chips" id="progChipsTop"></div>
   </div>
 
   <div class="tabs">
@@ -328,8 +332,8 @@
     </div>
     <div id="cardList"></div>
     <div class="unified-prog-box bottom" id="progBoxBottom">
-      <span class="up-label">학습 진행률</span>
-      <span class="up-val" id="progTextBottom">0 / 8 (0%)</span>
+      <div class="up-head"><span class="up-label">학습 진행률</span><span class="up-val" id="progTextBottom">0 / 8 (0%)</span></div>
+      <div class="up-chips" id="progChipsBottom"></div>
     </div>
   </div>
 
@@ -344,10 +348,9 @@
   <div class="next-box">
     <p>다음 <b>DAY 02</b>는 Official髭男dism 공식 인터뷰(<b>YouTube Music Foundry</b> 또는 <b>ミックスナッツ BTS</b>)의 실제 토크 8문장으로 이어져요!</p>
     <div class="footer-yt-row">
-      <a class="footer-yt-link hidden" id="src01" href="https://www.youtube.com/watch?v=TQ8WlA2GXbk" target="_blank" rel="noopener">유튜브에서 보기</a>
-      <a class="footer-yt-link" id="src02" href="https://www.youtube.com/watch?v=nntNy67diYQ" target="_blank" rel="noopener">유튜브에서 보기</a>
+      <a class="footer-yt-link hidden" id="src01" href="https://www.youtube.com/watch?v=TQ8WlA2GXbk" target="_blank" rel="noopener">이번 영상 유튜브에서 보기</a>
+      <a class="footer-yt-link" id="src02" href="https://www.youtube.com/watch?v=nntNy67diYQ" target="_blank" rel="noopener">이번 영상 유튜브에서 보기</a>
     </div>
-    <a class="next-link" href="prompt:히게단 일본어 랩 다음 회차(DAY 3 노래 편)도 만들어 줘!">다음 회차 부탁하기</a>
   </div>
 </div>
 
@@ -402,6 +405,11 @@ function renderProgress() {
   const t2 = document.getElementById('progTextBottom');
   if (t1) t1.textContent = txt;
   if (t2) t2.textContent = txt;
+  const chipsHtml = LINES.map((l, i) => `<span class="up-chip${doneSet.has(l.id) ? ' on' : ''}">${i + 1}</span>`).join('');
+  const c1 = document.getElementById('progChipsTop');
+  const c2 = document.getElementById('progChipsBottom');
+  if (c1) c1.innerHTML = chipsHtml;
+  if (c2) c2.innerHTML = chipsHtml;
 }
 
 function playLine(line, rate = 1.0, keepQueue = false) {
