@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>히게단 일본어 랩</title>
+<style>
+  :root {
+    --bg: #121A26;
+    --bg2: #182332;
+    --card: #1E2C3E;
+    --card-border: #33465E;
+    --gold: #E5B96F;
+    --gold-soft: rgba(229, 185, 111, 0.16);
+    --gold-bright: #F4D498;
+    --coral: #E07A82;
+    --coral-soft: rgba(224, 122, 130, 0.16);
+    --text: #F7F3EA;
+    --sub: #B5C1CE;
+    --ok: #5BD196;
+    --bad: #F27C88;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Pretendard', system-ui, sans-serif; }
+  body {
+    min-height: 100vh;
+    padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(circle at 15% 4%, rgba(229,185,111,.15), transparent 36%),
+      radial-gradient(circle at 88% 8%, rgba(224,122,130,.12), transparent 34%),
+      var(--bg);
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  .hero {
+    background: linear-gradient(140deg, #1E2D40 0%, #152030 100%);
+    border: 1px solid rgba(229,185,111,.42);
+    border-radius: 22px;
+    padding: 18px 18px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "♪";
+    position: absolute;
+    right: 16px;
+    top: -10px;
+    font-size: 76px;
+    color: rgba(229,185,111,.08);
+    pointer-events: none;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gold-soft); color: var(--gold-bright);
+    border: 1px solid rgba(229,185,111,.42);
+    border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700;
+  }
+  .brand-en { font-family: 'Bodoni Moda', Georgia, serif; font-size: 12px; color: var(--gold-bright); letter-spacing: 0.8px; }
+  h1 {
+    margin: 10px 0 4px;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 27px; font-weight: 700; color: #FFF9EE; letter-spacing: -0.3px;
+  }
+  .sub { margin: 0; font-size: 13.5px; color: var(--sub); line-height: 1.5; }
+  .source-row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .mv-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gold); color: #1A140B; font-weight: 800; font-size: 13.5px;
+    padding: 9px 14px; border-radius: 12px; text-decoration: none;
+  }
+  .mv-link:active { transform: scale(.97); }
+  .meta-pill { font-size: 12px; color: var(--sub); background: var(--bg2); border: 1px solid var(--card-border); padding: 6px 10px; border-radius: 10px; }
+
+  .day-strip { display: flex; gap: 8px; margin: 14px 0 4px; overflow-x: auto; padding-bottom: 2px; }
+  .day-btn {
+    min-height: 40px; padding: 0 14px; border-radius: 12px; white-space: nowrap;
+    border: 1px solid var(--card-border); background: var(--bg2); color: var(--sub);
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .day-btn.active { border-color: var(--gold); color: var(--gold-bright); background: var(--gold-soft); }
+
+  .progress-card {
+    margin-top: 12px; background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .prog-left { flex: 1; min-width: 180px; }
+  .prog-label { font-size: 12.5px; color: var(--sub); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .prog-label b { color: var(--gold-bright); }
+  .bar { height: 9px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--coral)); border-radius: 999px; transition: width .25s ease; }
+  .chips { display: flex; gap: 6px; }
+  .chip {
+    min-width: 24px; height: 24px; border-radius: 8px;
+    background: var(--bg2); border: 1px solid var(--card-border);
+    color: var(--sub); font-size: 11px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+  .chip.on { background: var(--gold); color: #1A140B; border-color: var(--gold); }
+
+  .tabs { display: flex; gap: 8px; margin: 16px 0 12px; }
+  .tab {
+    flex: 1; min-height: 44px; border-radius: 14px;
+    border: 1px solid var(--card-border); background: var(--card);
+    color: var(--sub); font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .tab.active { background: var(--gold); color: #1B1409; border-color: var(--gold); }
+
+  .controls-row { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
+  .mini-btn {
+    min-height: 40px; padding: 0 11px; border-radius: 11px;
+    border: 1px solid var(--card-border); background: var(--bg2);
+    color: var(--sub); font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .mini-btn.play-all { color: var(--text); border-color: rgba(229,185,111,.45); }
+  .mini-btn.on { border-color: var(--gold); color: var(--gold-bright); background: var(--gold-soft); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 15px 15px 13px; margin-bottom: 12px;
+    transition: border-color .2s;
+  }
+  .card.done { border-color: rgba(229,185,111,.68); }
+  .card.playing { border-color: var(--coral); box-shadow: 0 0 0 1px rgba(224,122,130,.35); }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold-bright); font-weight: 700; }
+  .tag { font-size: 11.5px; color: #FFC2C7; background: var(--coral-soft); padding: 3px 9px; border-radius: 999px; }
+  .jp { font-size: 22px; font-weight: 700; line-height: 1.9; color: #FFF9EE; margin: 2px 0 4px; }
+  .jp ruby { ruby-position: over; }
+  .jp rt { font-size: 0.52em; font-weight: 600; color: var(--gold-bright); letter-spacing: 0; }
+  .ko-pron { font-size: 13.5px; color: #DFC394; margin-top: 2px; }
+  .meaning { font-size: 15px; font-weight: 600; color: #F2EDE2; margin-top: 8px; }
+  .note {
+    margin-top: 9px; padding: 9px 11px; border-radius: 12px;
+    background: var(--bg2); font-size: 12.8px; line-height: 1.55; color: #C6D1DC;
+    border: 1px solid rgba(255,255,255,.04);
+  }
+  .btn-row { display: flex; gap: 7px; margin-top: 12px; flex-wrap: wrap; }
+  .act-btn {
+    flex: 1; min-width: 72px; min-height: 44px; border-radius: 12px;
+    border: 1px solid var(--card-border); background: var(--bg2);
+    color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .act-btn.play { background: var(--gold); color: #1B1409; border-color: var(--gold); }
+  .act-btn.done-on { background: rgba(91,209,150,.15); color: #96E8BE; border-color: rgba(91,209,150,.55); }
+  .act-btn.bm-on { background: var(--coral-soft); color: #FFC2C7; border-color: rgba(224,122,130,.55); }
+  .act-btn:active { transform: scale(.97); }
+
+  .quiz-card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 16px; margin-bottom: 12px;
+  }
+  .q-title { font-size: 15.5px; font-weight: 700; color: #FFF9EE; margin: 0 0 12px; line-height: 1.45; }
+  .q-opt {
+    width: 100%; text-align: left; min-height: 46px; padding: 10px 14px; margin-bottom: 8px;
+    border-radius: 12px; border: 1px solid var(--card-border); background: var(--bg2);
+    color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .q-opt.correct { border-color: var(--ok); background: rgba(91,209,150,.16); color: #C2F5DA; }
+  .q-opt.wrong { border-color: var(--bad); background: rgba(242,124,136,.16); color: #FFD0D5; }
+  .q-msg { font-size: 13px; color: var(--gold-bright); margin-top: 4px; min-height: 18px; }
+
+  .next-box {
+    margin-top: 18px; background: var(--bg2); border: 1px dashed rgba(229,185,111,.42);
+    border-radius: 16px; padding: 14px; text-align: center;
+  }
+  .next-box p { margin: 0 0 10px; font-size: 13px; color: var(--sub); line-height: 1.5; }
+  .next-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 18px; border-radius: 12px;
+    background: var(--gold); color: #1B1409; font-weight: 800; font-size: 13.5px; text-decoration: none;
+  }
+  .hidden { display: none !important; }
+  .empty { text-align: center; padding: 28px 16px; color: var(--sub); font-size: 14px; background: var(--card); border-radius: 16px; border: 1px solid var(--card-border); }
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#121A26">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-top">
+      <span class="badge">♪ DAY 01 · SONG 편</span>
+      <span class="brand-en">HIGEDAN JP LAB</span>
+    </div>
+    <h1>히게단 일본어 랩</h1>
+    <p class="sub">노래 하루 · 공식 인터뷰/토크 하루! 번갈아 배우는 초급~중급 8문장<br>DAY 1 곡: <b>Pretender</b> · Official髭男dism</p>
+    <div class="source-row">
+      <a class="mv-link" href="https://www.youtube.com/watch?v=TQ8WlA2GXbk">▶ 공식 MV 보기 (YouTube)</a>
+      <span class="meta-pill">원곡 가사 1:1 · 8문장</span>
+    </div>
+  </div>
+
+  <div class="day-strip">
+    <button class="day-btn active" type="button">DAY 01 · 노래 (Pretender)</button>
+    <button class="day-btn" type="button" disabled style="opacity:.5;">DAY 02 · 공식 인터뷰 (예정)</button>
+  </div>
+
+  <div class="progress-card">
+    <div class="prog-left">
+      <div class="prog-label"><span>오늘 8문장 진행률</span><b id="progText">0 / 8 완료</b></div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="study" type="button">8문장 학습</button>
+    <button class="tab" data-tab="quiz" type="button">퀴즈 (4)</button>
+    <button class="tab" data-tab="review" type="button">복습장</button>
+  </div>
+
+  <div id="panelStudy">
+    <div class="controls-row">
+      <button class="mini-btn play-all" id="btnAll" type="button">▶ 전체 듣기</button>
+      <button class="mini-btn on" id="togFuri" type="button">후리가나 ON</button>
+      <button class="mini-btn on" id="togPron" type="button">발음 ON</button>
+      <button class="mini-btn on" id="togKo" type="button">해석 ON</button>
+      <button class="mini-btn on" id="togNote" type="button">해설 ON</button>
+    </div>
+    <div id="cardList"></div>
+  </div>
+
+  <div id="panelQuiz" class="hidden">
+    <div id="quizList"></div>
+  </div>
+
+  <div id="panelReview" class="hidden">
+    <div id="reviewList"></div>
+  </div>
+
+  <div class="next-box">
+    <p>다음 <b>DAY 02</b>는 Official髭男dism 공식 인터뷰(<b>YouTube Music Foundry</b> 또는 <b>ミックスナッツ BTS</b>)의 실제 토크 8문장으로 이어져요!</p>
+    <a class="next-link" href="prompt:히게단 일본어 랩 DAY 2 공식 인터뷰 8문장도 만들어 줘!">DAY 2 인터뷰 부탁하기</a>
+  </div>
+</div>
+
+<audio id="player" preload="none"></audio>
+<script>
+const LINES = [
+  { id: 1, audio: 'audio/d1_01.mp3', tag: '〜通り', jp: '<ruby>君<rt>きみ</rt></ruby>とのラブストーリー、それは<ruby>予想通<rt>よそうどお</rt></ruby>り', plain: '君とのラブストーリー、それは予想通り', pron: '키미토노 라부스토-리-, 소레와 요소오도오리', ko: '너와의 러브스토리, 그건 예상대로', note: '予想(예상) + 通り(대로). "予定通り(예정대로)", "いつも通り(늘 그렇듯)"처럼 정말 자주 쓰여요.' },
+  { id: 2, audio: 'audio/d1_02.mp3', tag: '〜たって', jp: 'ずっとそばにいたって、<ruby>結局<rt>けっきょく</rt></ruby>ただの<ruby>観客<rt>かんきゃく</rt></ruby>だ', plain: 'ずっとそばにいたって、結局ただの観客だ', pron: '즛토 소바니 이탓테, 켓쿄쿠 타다노 칸캬쿠다', ko: '계속 곁에 있어도, 결국 그냥 관객이야', note: '〜たって는 회화체 "〜해도(〜ても)". "ただの(그저 ~뿐인)"와 함께 쓰면 담담한 느낌이 살아나요.' },
+  { id: 3, audio: 'audio/d1_03.mp3', tag: '〜てしまえば', jp: 'それはいつも<ruby>通<rt>どお</rt></ruby>り、<ruby>慣<rt>な</rt></ruby>れてしまえば<ruby>悪<rt>わる</rt></ruby>くはないけど', plain: 'それはいつも通り、慣れてしまえば悪くはないけど', pron: '소레와 이츠모도오리, 나레테 시마에바 와루쿠와 나이케도', ko: '그건 늘 그렇듯, 익숙해지면 나쁘진 않지만', note: '慣れる(익숙해지다) + てしまう(완전히 ~해버리다) + ば(면). "悪くはない(나쁘진 않다)"는 절제된 긍정 표현이에요.' },
+  { id: 4, audio: 'audio/d1_04.mp3', tag: 'もっと違う', jp: 'もっと<ruby>違<rt>ちが</rt></ruby>う<ruby>設定<rt>せってい</rt></ruby>で、もっと<ruby>違<rt>ちが</rt></ruby>う<ruby>関係<rt>かんけい</rt></ruby>で', plain: 'もっと違う設定で、もっと違う関係で', pron: '못토 치가우 셋테이데, 못토 치가우 칸케이데', ko: '좀 더 다른 설정으로, 좀 더 다른 관계로', note: 'もっと(좀 더) + 違う(다른). 명사 뒤에 で를 붙여 "~인 상태로 / ~라는 설정으로"라는 뜻을 만들어요.' },
+  { id: 5, audio: 'audio/d1_05.mp3', tag: '〜じゃない', jp: '<ruby>君<rt>きみ</rt></ruby>の<ruby>運命<rt>うんめい</rt></ruby>のヒトは<ruby>僕<rt>ぼく</rt></ruby>じゃない', plain: '君の運命のヒトは僕じゃない', pron: '키미노 운메이노 히토와 보쿠쟈나이', ko: '너의 운명의 사람은 내가 아니야', note: '명사 + じゃない = "~가 아니다"(구어 부정). 이 곡의 대표 후렴 문장으로 회화 억양 연습에도 딱이에요.' },
+  { id: 6, audio: 'audio/d1_06.mp3', tag: '〜にとって', jp: 'それじゃ<ruby>僕<rt>ぼく</rt></ruby>にとって<ruby>君<rt>きみ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>？', plain: 'それじゃ僕にとって君は何？', pron: '소레쟈 보쿠니 톳테 키미와 나니?', ko: '그렇다면 나에게 있어서 너는 뭐야?', note: '〜にとって는 "~에게 있어서 / ~의 입장에서". N4~N3에서 꼭 외워야 하는 핵심 문형이에요.' },
+  { id: 7, audio: 'audio/d1_07.mp3', tag: '〜たくもない', jp: '<ruby>答<rt>こた</rt></ruby>えは<ruby>分<rt>わ</rt></ruby>からない、<ruby>分<rt>わ</rt></ruby>かりたくもないのさ', plain: '答えは分からない、分かりたくもないのさ', pron: '코타에와 와카라나이, 와카리타쿠모 나이노사', ko: '답은 몰라, 알고 싶지도 않아', note: '分からない(모른다) / 分かりたくもない(알고 싶지도 않다). も를 끼워 강조하는 말투예요.' },
+  { id: 8, audio: 'audio/d1_08.mp3', tag: '〜とするなら', jp: 'たったひとつ<ruby>確<rt>たし</rt></ruby>かなことがあるとするのならば「<ruby>君<rt>きみ</rt></ruby>は<ruby>綺麗<rt>きれい</rt></ruby>だ」', plain: 'たったひとつ確かなことがあるとするのならば「君は綺麗だ」', pron: '탓타 히토츠 타시카나 코토가 아루토 스루노나라바 "키미와 키레이다"', ko: '단 하나 확실한 게 있다고 한다면 "너는 아름다워"', note: 'たったひとつ(단 하나) + 確かな(확실한). "〜とするのならば(~라고 가정한다면)"는 드라마·가사에서 자주 쓰이는 멋진 표현이에요.' }
+];
+
+const QUIZ = [
+  { q: '"いつも通り"의 뜻은?', opts: ['늘 그렇듯 / 평소대로', '전혀 다르게', '갑자기'], ans: 0, exp: '名詞 + 通り = ~대로! いつも通り = 늘 그렇듯.' },
+  { q: '"僕にとって君は何？"에서 "〜にとって"는?', opts: ['~때문에', '~에게 있어서', '~보다 더'], ans: 1, exp: '나에게 있어서 너는 뭐야? 라는 핵심 문형이에요.' },
+  { q: '"分かった(알았다)"의 반대로 "알고 싶지도 않아"는?', opts: ['分かりたくもない', '慣れたくない', '悪くはない'], ans: 0, exp: '分かりたい → 分かりたくない → 分かりたくもない(강조)!' },
+  { q: '"단 하나 확실한 것"을 일본어로 하면?', opts: ['ただの観客', 'たったひとつ確かなこと', '違う関係'], ans: 1, exp: 'たった(단지, 오직) + ひとつ(하나) + 確かなこと(확실한 것).' }
+];
+
+const K_DONE = 'hige_d1_done';
+const K_BM = 'hige_d1_bm';
+const K_QUIZ = 'hige_d1_quiz';
+const K_PREF = 'hige_prefs';
+
+let doneSet = new Set(JSON.parse(localStorage.getItem(K_DONE) || '[]'));
+let bmSet = new Set(JSON.parse(localStorage.getItem(K_BM) || '[]'));
+let quizAns = JSON.parse(localStorage.getItem(K_QUIZ) || '{}');
+let prefs = Object.assign({ furi: true, pron: true, ko: true, note: true }, JSON.parse(localStorage.getItem(K_PREF) || '{}'));
+let playingId = null, seqQueue = [];
+const audio = document.getElementById('player');
+
+function save() {
+  localStorage.setItem(K_DONE, JSON.stringify([...doneSet]));
+  localStorage.setItem(K_BM, JSON.stringify([...bmSet]));
+  localStorage.setItem(K_QUIZ, JSON.stringify(quizAns));
+  localStorage.setItem(K_PREF, JSON.stringify(prefs));
+}
+
+function renderProgress() {
+  const n = doneSet.size;
+  document.getElementById('progText').textContent = `${n} / ${LINES.length} 완료`;
+  document.getElementById('barFill').style.width = `${(n / LINES.length) * 100}%`;
+  document.getElementById('chips').innerHTML = LINES.map(l => `<span class="chip ${doneSet.has(l.id) ? 'on' : ''}">${l.id}</span>`).join('');
+}
+
+function playLine(line, rate = 1.0, keepQueue = false) {
+  if (!keepQueue) seqQueue = [];
+  playingId = line.id;
+  audio.src = line.audio;
+  audio.playbackRate = rate;
+  audio.play().catch(() => {});
+  renderCards();
+}
+
+audio.addEventListener('ended', () => {
+  if (seqQueue.length) {
+    const next = seqQueue.shift();
+    setTimeout(() => playLine(next, 1.0, true), 420);
+  } else {
+    playingId = null;
+    renderCards();
+  }
+});
+
+function cardHTML(l) {
+  const done = doneSet.has(l.id);
+  const bm = bmSet.has(l.id);
+  const playing = playingId === l.id;
+  return `
+    <div class="card ${done ? 'done' : ''} ${playing ? 'playing' : ''}">
+      <div class="card-head">
+        <span class="num">LINE 0${l.id}</span>
+        <span class="tag">${l.tag}</span>
+      </div>
+      <div class="jp">${prefs.furi ? l.jp : l.plain}</div>
+      ${prefs.pron ? `<div class="ko-pron">${l.pron}</div>` : ''}
+      ${prefs.ko ? `<div class="meaning">${l.ko}</div>` : ''}
+      ${prefs.note ? `<div class="note">${l.note}</div>` : ''}
+      <div class="btn-row">
+        <button class="act-btn play" type="button" onclick="onPlay(${l.id},1.0)">♪ 듣기</button>
+        <button class="act-btn" type="button" onclick="onPlay(${l.id},0.75)">0.75x</button>
+        <button class="act-btn ${bm ? 'bm-on' : ''}" type="button" onclick="onBm(${l.id})">${bm ? '★ 복습' : '☆ 복습'}</button>
+        <button class="act-btn ${done ? 'done-on' : ''}" type="button" onclick="onDone(${l.id})">${done ? '✓ 완료' : '○ 완료'}</button>
+      </div>
+    </div>`;
+}
+
+function renderCards() {
+  document.getElementById('cardList').innerHTML = LINES.map(cardHTML).join('');
+  const rev = LINES.filter(l => bmSet.has(l.id));
+  document.getElementById('reviewList').innerHTML = rev.length
+    ? rev.map(cardHTML).join('')
+    : '<div class="empty">아직 복습장에 담은 문장이 없어요.<br><b>☆ 복습</b>을 눌러 모아 보세요!</div>';
+  renderProgress();
+}
+
+function renderQuiz() {
+  document.getElementById('quizList').innerHTML = QUIZ.map((item, qi) => {
+    const picked = quizAns[qi];
+    const opts = item.opts.map((o, oi) => {
+      let cls = 'q-opt';
+      if (picked !== undefined) {
+        if (oi === item.ans) cls += ' correct';
+        else if (oi === picked) cls += ' wrong';
+      }
+      return `<button class="${cls}" type="button" onclick="onQuiz(${qi},${oi})">${o}</button>`;
+    }).join('');
+    const msg = picked !== undefined ? (picked === item.ans ? `정답! ${item.exp}` : `아쉬워요! ${item.exp}`) : '';
+    return `<div class="quiz-card"><p class="q-title">Q${qi+1}. ${item.q}</p>${opts}<div class="q-msg">${msg}</div></div>`;
+  }).join('');
+}
+
+window.onPlay = (id, rate) => { const l = LINES.find(x => x.id === id); if (l) playLine(l, rate); };
+window.onDone = (id) => { doneSet.has(id) ? doneSet.delete(id) : doneSet.add(id); save(); renderCards(); };
+window.onBm = (id) => { bmSet.has(id) ? bmSet.delete(id) : bmSet.add(id); save(); renderCards(); };
+window.onQuiz = (qi, oi) => { quizAns[qi] = oi; save(); renderQuiz(); };
+
+document.getElementById('btnAll').onclick = () => { seqQueue = LINES.slice(1); playLine(LINES[0], 1.0, true); };
+
+function bindToggle(id, key, label) {
+  const b = document.getElementById(id);
+  const paint = () => { b.classList.toggle('on', prefs[key]); b.textContent = `${label} ${prefs[key] ? 'ON' : 'OFF'}`; };
+  paint();
+  b.onclick = () => { prefs[key] = !prefs[key]; save(); paint(); renderCards(); };
+}
+bindToggle('togFuri', 'furi', '후리가나');
+bindToggle('togPron', 'pron', '발음');
+bindToggle('togKo', 'ko', '해석');
+bindToggle('togNote', 'note', '해설');
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const t = btn.dataset.tab;
+    document.getElementById('panelStudy').classList.toggle('hidden', t !== 'study');
+    document.getElementById('panelQuiz').classList.toggle('hidden', t !== 'quiz');
+    document.getElementById('panelReview').classList.toggle('hidden', t !== 'review');
+    if (t === 'quiz') renderQuiz();
+  };
+});
+
+renderCards();
+renderQuiz();
+</script>
+</body>
+</html>
