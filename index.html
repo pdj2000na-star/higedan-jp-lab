@@ -914,10 +914,10 @@ function stopYtLoopWatch() {
 
 function onYouTubeIframeAPIReady() {
   ytPlayer = new YT.Player("ytPlayer", {
-    videoId: "nntNy67diYQ",
+    videoId: "EHw005ZqCXk",
     playerVars: { playsinline: 1, rel: 0, modestbranding: 1, start: 0 },
     events: {
-      onReady: () => { ytReady = true; },
+      onReady: () => { ytReady = true; try { const _d = HIGE_DAYS[currentHigeIdx]; if (_d && ytPlayer && ytPlayer.cueVideoById) ytPlayer.cueVideoById({ videoId: _d.videoId, startSeconds: ytActiveSeg ? ytActiveSeg[0] : 0 }); } catch(e){} },
       onStateChange: (ev) => {
         if (ev.data === 1) {
           stopCardAudio();
