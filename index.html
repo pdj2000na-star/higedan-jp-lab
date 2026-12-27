@@ -465,7 +465,7 @@
   </div>
 </div>
 <div id="panelStudy">
-    <button class="lec-open-btn hidden" id="lecOpenBtn" type="button">🎓 원포인트 미니 강의 열기 (3분 07초) ▶</button>
+    <button class="lec-open-btn hidden" id="lecOpenBtn" type="button">🎓 원포인트 미니 강의 열기 (2분 11초) ▶</button>
     <div class="controls-row">
       <button class="mini-btn play-all" id="btnAll" type="button">▶ 전체 듣기</button>
       <button class="mini-btn on" id="togFuri" type="button">후리가나 ON</button>
@@ -492,7 +492,8 @@
     <p>문장 카드 음성은 학습용 AI 음성으로 제작됐어요. 원본 영상은 위 플레이어에서 바로 재생할 수 있어요.</p>
     <div class="footer-yt-row">
       <a class="footer-yt-link hidden" id="src01" href="https://www.youtube.com/watch?v=TQ8WlA2GXbk" target="_blank" rel="noopener">이번 영상 유튜브에서 보기</a>
-      <a class="footer-yt-link" id="src02" href="https://www.youtube.com/watch?v=nntNy67diYQ" target="_blank" rel="noopener">이번 영상 유튜브에서 보기</a>
+      <a class="footer-yt-link hidden" id="src02" href="https://www.youtube.com/watch?v=nntNy67diYQ" target="_blank" rel="noopener">이번 영상 유튜브에서 보기</a>
+      <a class="footer-yt-link" id="src03" href="https://www.youtube.com/watch?v=EHw005ZqCXk" target="_blank" rel="noopener">이번 영상 유튜브에서 보기</a>
     </div>
   </div>
 </div>
@@ -500,14 +501,14 @@
 <audio id="player" preload="none"></audio>
 <script>
 const HIGE_D1_LINES = [
-  { id: 1, audio: 'audio/d1_01.mp3', lv: 'N4', yg: '予想通り', tag: '〜通り', exprJa: '〜通り', exprKo: '~대로', jp: '<ruby>君<rt>きみ</rt></ruby>とのラブストーリー、それは<ruby>予想通<rt>よそうどお</rt></ruby>り', plain: '君とのラブストーリー、それは予想通り', pron: '키미토노 라부스토-리-, 소레와 요소-도-리', ko: '너와의 러브스토리, 그건 예상대로', note: '予想(예상) + 通り(대로). "予定通り(예정대로)", "いつも通り(늘 그렇듯)"처럼 정말 자주 쓰여요.' },
-  { id: 2, audio: 'audio/d1_02.mp3', lv: 'N3', yg: 'いたって', tag: '〜たって', exprJa: '〜たって', exprKo: '~해도', jp: 'ずっとそばにいたって、<ruby>結局<rt>けっきょく</rt></ruby>ただの<ruby>観客<rt>かんきゃく</rt></ruby>だ', plain: 'ずっとそばにいたって、結局ただの観客だ', pron: '즛토 소바니 이탓테, 켓쿄쿠 타다노 칸캬쿠다', ko: '계속 곁에 있어도, 결국 그냥 관객이야', note: '〜たって는 회화체 "〜해도(〜ても)". "ただの(그저 ~뿐인)"와 함께 쓰면 담담한 느낌이 살아나요.' },
-  { id: 3, audio: 'audio/d1_03.mp3', lv: 'N3', yg: '慣れてしまえば', tag: '〜てしまえば', exprJa: '〜てしまえば', exprKo: '~해 버리면', jp: 'それはいつも<ruby>通<rt>どお</rt></ruby>り、<ruby>慣<rt>な</rt></ruby>れてしまえば<ruby>悪<rt>わる</rt></ruby>くはないけど', plain: 'それはいつも通り、慣れてしまえば悪くはないけど', pron: '소레와 이츠모도-리, 나레테 시마에바 와루쿠와 나이케도', ko: '그건 늘 그렇듯, 익숙해지면 나쁘진 않지만', note: '慣れる(익숙해지다) + てしまう(완전히 ~해버리다) + ば(면). "悪くはない(나쁘진 않다)"는 절제된 긍정 표현이에요.' },
+  { id: 1, audio: 'audio/d1_01.mp3', lv: 'N4', yg: '通り', tag: '〜通り', exprJa: '〜通り', exprKo: '~대로', jp: '<ruby>君<rt>きみ</rt></ruby>とのラブストーリー、それは<ruby>予想通<rt>よそうどお</rt></ruby>り', plain: '君とのラブストーリー、それは予想通り', pron: '키미토노 라부스토-리-, 소레와 요소-도-리', ko: '너와의 러브스토리, 그건 예상대로', note: '予想(예상) + 通り(대로). "予定通り(예정대로)", "いつも通り(늘 그렇듯)"처럼 정말 자주 쓰여요.' },
+  { id: 2, audio: 'audio/d1_02.mp3', lv: 'N3', yg: 'たって', tag: '〜たって', exprJa: '〜たって', exprKo: '~해도', jp: 'ずっとそばにいたって、<ruby>結局<rt>けっきょく</rt></ruby>ただの<ruby>観客<rt>かんきゃく</rt></ruby>だ', plain: 'ずっとそばにいたって、結局ただの観客だ', pron: '즛토 소바니 이탓테, 켓쿄쿠 타다노 칸캬쿠다', ko: '계속 곁에 있어도, 결국 그냥 관객이야', note: '〜たって는 회화체 "〜해도(〜ても)". "ただの(그저 ~뿐인)"와 함께 쓰면 담담한 느낌이 살아나요.' },
+  { id: 3, audio: 'audio/d1_03.mp3', lv: 'N3', yg: 'てしまえば', tag: '〜てしまえば', exprJa: '〜てしまえば', exprKo: '~해 버리면', jp: 'それはいつも<ruby>通<rt>どお</rt></ruby>り、<ruby>慣<rt>な</rt></ruby>れてしまえば<ruby>悪<rt>わる</rt></ruby>くはないけど', plain: 'それはいつも通り、慣れてしまえば悪くはないけど', pron: '소레와 이츠모도-리, 나레테 시마에바 와루쿠와 나이케도', ko: '그건 늘 그렇듯, 익숙해지면 나쁘진 않지만', note: '慣れる(익숙해지다) + てしまう(완전히 ~해버리다) + ば(면). "悪くはない(나쁘진 않다)"는 절제된 긍정 표현이에요.' },
   { id: 4, audio: 'audio/d1_04.mp3', lv: 'N4', yg: 'もっと違う', tag: 'もっと違う', exprJa: 'もっと違う', exprKo: '좀 더 다른', jp: 'もっと<ruby>違<rt>ちが</rt></ruby>う<ruby>設定<rt>せってい</rt></ruby>で、もっと<ruby>違<rt>ちが</rt></ruby>う<ruby>関係<rt>かんけい</rt></ruby>で', plain: 'もっと違う設定で、もっと違う関係で', pron: '못토 치가우 셋테-데, 못토 치가우 칸케-데', ko: '좀 더 다른 설정으로, 좀 더 다른 관계로', note: 'もっと(좀 더) + 違う(다른). 명사 뒤에 で를 붙여 "~인 상태로 / ~라는 설정으로"라는 뜻을 만들어요.' },
-  { id: 5, audio: 'audio/d1_05.mp3', lv: 'N4', yg: '僕じゃない', tag: '〜じゃない', exprJa: '〜じゃない', exprKo: '~가 아니야', jp: '<ruby>君<rt>きみ</rt></ruby>の<ruby>運命<rt>うんめい</rt></ruby>のヒトは<ruby>僕<rt>ぼく</rt></ruby>じゃない', plain: '君の運命のヒトは僕じゃない', pron: '키미노 운메-노 히토와 보쿠쟈나이', ko: '너의 운명의 사람은 내가 아니야', note: '명사 + じゃない = "~가 아니다"(구어 부정). 이 곡의 대표 후렴 문장으로 회화 억양 연습에도 딱이에요.' },
-  { id: 6, audio: 'audio/d1_06.mp3', lv: 'N4', yg: '僕にとって', tag: '〜にとって', exprJa: '〜にとって', exprKo: '~에게 있어서', jp: 'それじゃ<ruby>僕<rt>ぼく</rt></ruby>にとって<ruby>君<rt>きみ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>？', plain: 'それじゃ僕にとって君は何？', pron: '소레쟈 보쿠니 톳테 키미와 나니?', ko: '그렇다면 나에게 있어서 너는 뭐야?', note: '〜にとって는 "~에게 있어서 / ~의 입장에서". N4~N3에서 꼭 외워야 하는 핵심 문형이에요.' },
-  { id: 7, audio: 'audio/d1_07.mp3', lv: 'N3', yg: '分かりたくもない', tag: '〜たくもない', exprJa: '〜たくもない', exprKo: '~하고 싶지도 않다', jp: '<ruby>答<rt>こた</rt></ruby>えは<ruby>分<rt>わ</rt></ruby>からない、<ruby>分<rt>わ</rt></ruby>かりたくもないのさ', plain: '答えは分からない、分かりたくもないのさ', pron: '코타에와 와카라나이, 와카리타쿠모 나이노사', ko: '답은 몰라, 알고 싶지도 않아', note: '分からない(모른다) / 分かりたくもない(알고 싶지도 않다). も를 끼워 강조하는 말투예요.' },
-  { id: 8, audio: 'audio/d1_08.mp3', lv: 'N2', yg: 'とするのならば', tag: '〜とするなら', exprJa: '〜とするなら', exprKo: '~라고 가정한다면', jp: 'たったひとつ<ruby>確<rt>たし</rt></ruby>かなことがあるとするのならば「<ruby>君<rt>きみ</rt></ruby>は<ruby>綺麗<rt>きれい</rt></ruby>だ」', plain: 'たったひとつ確かなことがあるとするのならば「君は綺麗だ」', pron: '탓타 히토츠 타시카나 코토가 아루토 스루노나라바 "키미와 키레-다"', ko: '단 하나 확실한 게 있다고 한다면 "너는 아름다워"', note: 'たったひとつ(단 하나) + 確かな(확실한). "〜とするのならば(~라고 가정한다면)"는 드라마·가사에서 자주 쓰이는 멋진 표현이에요.' }
+  { id: 5, audio: 'audio/d1_05.mp3', lv: 'N4', yg: 'じゃない', tag: '〜じゃない', exprJa: '〜じゃない', exprKo: '~가 아니야', jp: '<ruby>君<rt>きみ</rt></ruby>の<ruby>運命<rt>うんめい</rt></ruby>のヒトは<ruby>僕<rt>ぼく</rt></ruby>じゃない', plain: '君の運命のヒトは僕じゃない', pron: '키미노 운메-노 히토와 보쿠쟈나이', ko: '너의 운명의 사람은 내가 아니야', note: '명사 + じゃない = "~가 아니다"(구어 부정). 이 곡의 대표 후렴 문장으로 회화 억양 연습에도 딱이에요.' },
+  { id: 6, audio: 'audio/d1_06.mp3', lv: 'N4', yg: 'にとって', tag: '〜にとって', exprJa: '〜にとって', exprKo: '~에게 있어서', jp: 'それじゃ<ruby>僕<rt>ぼく</rt></ruby>にとって<ruby>君<rt>きみ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>？', plain: 'それじゃ僕にとって君は何？', pron: '소레쟈 보쿠니 톳테 키미와 나니?', ko: '그렇다면 나에게 있어서 너는 뭐야?', note: '〜にとって는 "~에게 있어서 / ~의 입장에서". N4~N3에서 꼭 외워야 하는 핵심 문형이에요.' },
+  { id: 7, audio: 'audio/d1_07.mp3', lv: 'N3', yg: 'たくもない', tag: '〜たくもない', exprJa: '〜たくもない', exprKo: '~하고 싶지도 않다', jp: '<ruby>答<rt>こた</rt></ruby>えは<ruby>分<rt>わ</rt></ruby>からない、<ruby>分<rt>わ</rt></ruby>かりたくもないのさ', plain: '答えは分からない、分かりたくもないのさ', pron: '코타에와 와카라나이, 와카리타쿠모 나이노사', ko: '답은 몰라, 알고 싶지도 않아', note: '分からない(모른다) / 分かりたくもない(알고 싶지도 않다). も를 끼워 강조하는 말투예요.' },
+  { id: 8, audio: 'audio/d1_08.mp3', lv: 'N2', yg: 'とするなら', tag: '〜とするなら', exprJa: '〜とするなら', exprKo: '~라고 가정한다면', jp: 'たったひとつ<ruby>確<rt>たし</rt></ruby>かなことがあるとするのならば「<ruby>君<rt>きみ</rt></ruby>は<ruby>綺麗<rt>きれい</rt></ruby>だ」', plain: 'たったひとつ確かなことがあるとするのならば「君は綺麗だ」', pron: '탓타 히토츠 타시카나 코토가 아루토 스루노나라바 "키미와 키레-다"', ko: '단 하나 확실한 게 있다고 한다면 "너는 아름다워"', note: 'たったひとつ(단 하나) + 確かな(확실한). "〜とするのならば(~라고 가정한다면)"는 드라마·가사에서 자주 쓰이는 멋진 표현이에요.' }
 ];
 
 const LINES = HIGE_D1_LINES.slice();
@@ -754,14 +755,14 @@ const HIGE_DAYS = [
     kDone: "hige_d2_done", kBm: "hige_d2_bm", kQuiz: "hige_d2_quiz",
     segs: {1:[1.8,6.4],2:[10.4,12.9],3:[41.5,45.4],4:[50.1,54.3],5:[55.7,59.7],6:[114.7,117.8],7:[126.3,130.6],8:[236.4,247.3]},
     lines: [
-      { id: 1, audio: 'audio/d2_01.mp3', lv: 'N3', yg: '略して', tag: '〜と略して', exprJa: '〜と略して', exprKo: '~라고 줄여서', jp: 'ヒゲダンと<ruby>略<rt>りゃく</rt></ruby>して<ruby>呼<rt>よ</rt></ruby>んでもらってるんですけど。', plain: 'ヒゲダンと略して呼んでもらってるんですけど。', pron: '히게단토 랴쿠시테 욘데 모랏테룬데스케도.', ko: '히게단이라고 줄여서 불러 주시는데요.', note: '略す(りゃくす) = 줄이다, 약칭하다. 「〜てもらう」는 팬들에게 고마움을 담아 "~해 주시다"라고 표현한 거예요.' },
-      { id: 2, audio: 'audio/d2_02.mp3', lv: 'N3', yg: 'つけたのは', tag: '〜たのは', exprJa: '〜たのは', exprKo: '~한 것은', jp: 'バンド<ruby>名<rt>めい</rt></ruby>をつけたのは、この<ruby>楢﨑<rt>ならざき</rt></ruby><ruby>誠<rt>まこと</rt></ruby>くんです。', plain: 'バンド名をつけたのは、この楢﨑誠くんです。', pron: '반도메-오 츠케타노와, 코노 나라자키 마코토쿤데스.', ko: '밴드 이름을 지은 건 여기 있는 나라자키 마코토 군입니다.', note: '名前をつける = 이름을 짓다. 「〜たのは … です」는 강조 구문으로 "~한 사람은 바로 …입니다!"' },
-      { id: 3, audio: 'audio/d2_03.mp3', lv: 'N4', yg: '線路があって', tag: '〜があって', exprJa: '〜があって', exprKo: '~가 있어서', jp: '<ruby>僕<rt>ぼく</rt></ruby>たちの<ruby>地元<rt>じもと</rt></ruby>に、まっすぐ<ruby>伸<rt>の</rt></ruby>びてる<ruby>線路<rt>せんろ</rt></ruby>があって。', plain: '僕たちの地元に、まっすぐ伸びてる線路があって。', pron: '보쿠타치노 지모토니, 맛스구 노비테루 센로가 앗테.', ko: '저희 고향에 똑바로 뻗은 철도가 있어서요.', note: '地元(じもと) = 고향, 동네. まっすぐ伸びる = 곧게 뻗다. 실제 인터뷰 말투 그대로예요!' },
-      { id: 4, audio: 'audio/d2_04.mp3', lv: 'N4', yg: '線路沿い', tag: '〜沿い', exprJa: '〜沿い', exprKo: '~을 따라·옆길', jp: '<ruby>高校<rt>こうこう</rt></ruby><ruby>時代<rt>じだい</rt></ruby>、ずっとその<ruby>線路沿<rt>せんろぞ</rt></ruby>いを<ruby>通<rt>かよ</rt></ruby>ってたんです。', plain: '高校時代、ずっとその線路沿いを通ってたんです。', pron: '코-코- 지다이, 즛토 소노 센로조이오 카욧테탄데스.', ko: '고등학생 때 계속 그 철도 옆길로 통학했어요.', note: '名사 + 沿い(ぞい) = "~을 따라, ~옆길". 川沿い(강가), 海沿い(해안가)처럼 응용해 보세요!' },
-      { id: 5, audio: 'audio/d2_05.mp3', lv: 'N3', yg: '思い出をもとに', tag: '〜をもとに', exprJa: '〜をもとに', exprKo: '~을 바탕으로', jp: 'その<ruby>時<rt>とき</rt></ruby>の<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>をもとに<ruby>作<rt>つく</rt></ruby>った、<ruby>一目惚<rt>ひとめぼ</rt></ruby>れの<ruby>歌<rt>うた</rt></ruby>です。', plain: 'その時の思い出をもとに作った、一目惚れの歌です。', pron: '소노 토키노 오모이데오 모토니 츠쿳타, 히토메보레노 우타데스.', ko: '그때의 추억을 바탕으로 만든, 첫눈에 반한 노래예요.', note: '〜をもとに = ~을 바탕으로/근거로. 一目惚れ(ひとめぼれ) = 첫눈에 반함!' },
+      { id: 1, audio: 'audio/d2_01.mp3', lv: 'N3', yg: 'と略して', tag: '〜と略して', exprJa: '〜と略して', exprKo: '~라고 줄여서', jp: 'ヒゲダンと<ruby>略<rt>りゃく</rt></ruby>して<ruby>呼<rt>よ</rt></ruby>んでもらってるんですけど。', plain: 'ヒゲダンと略して呼んでもらってるんですけど。', pron: '히게단토 랴쿠시테 욘데 모랏테룬데스케도.', ko: '히게단이라고 줄여서 불러 주시는데요.', note: '略す(りゃくす) = 줄이다, 약칭하다. 「〜てもらう」는 팬들에게 고마움을 담아 "~해 주시다"라고 표현한 거예요.' },
+      { id: 2, audio: 'audio/d2_02.mp3', lv: 'N3', yg: 'たのは', tag: '〜たのは', exprJa: '〜たのは', exprKo: '~한 것은', jp: 'バンド<ruby>名<rt>めい</rt></ruby>をつけたのは、この<ruby>楢﨑<rt>ならざき</rt></ruby><ruby>誠<rt>まこと</rt></ruby>くんです。', plain: 'バンド名をつけたのは、この楢﨑誠くんです。', pron: '반도메-오 츠케타노와, 코노 나라자키 마코토쿤데스.', ko: '밴드 이름을 지은 건 여기 있는 나라자키 마코토 군입니다.', note: '名前をつける = 이름을 짓다. 「〜たのは … です」는 강조 구문으로 "~한 사람은 바로 …입니다!"' },
+      { id: 3, audio: 'audio/d2_03.mp3', lv: 'N4', yg: 'があって', tag: '〜があって', exprJa: '〜があって', exprKo: '~가 있어서', jp: '<ruby>僕<rt>ぼく</rt></ruby>たちの<ruby>地元<rt>じもと</rt></ruby>に、まっすぐ<ruby>伸<rt>の</rt></ruby>びてる<ruby>線路<rt>せんろ</rt></ruby>があって。', plain: '僕たちの地元に、まっすぐ伸びてる線路があって。', pron: '보쿠타치노 지모토니, 맛스구 노비테루 센로가 앗테.', ko: '저희 고향에 똑바로 뻗은 철도가 있어서요.', note: '地元(じもと) = 고향, 동네. まっすぐ伸びる = 곧게 뻗다. 실제 인터뷰 말투 그대로예요!' },
+      { id: 4, audio: 'audio/d2_04.mp3', lv: 'N4', yg: '沿い', tag: '〜沿い', exprJa: '〜沿い', exprKo: '~을 따라·옆길', jp: '<ruby>高校<rt>こうこう</rt></ruby><ruby>時代<rt>じだい</rt></ruby>、ずっとその<ruby>線路沿<rt>せんろぞ</rt></ruby>いを<ruby>通<rt>かよ</rt></ruby>ってたんです。', plain: '高校時代、ずっとその線路沿いを通ってたんです。', pron: '코-코- 지다이, 즛토 소노 센로조이오 카욧테탄데스.', ko: '고등학생 때 계속 그 철도 옆길로 통학했어요.', note: '名사 + 沿い(ぞい) = "~을 따라, ~옆길". 川沿い(강가), 海沿い(해안가)처럼 응용해 보세요!' },
+      { id: 5, audio: 'audio/d2_05.mp3', lv: 'N3', yg: 'をもとに', tag: '〜をもとに', exprJa: '〜をもとに', exprKo: '~을 바탕으로', jp: 'その<ruby>時<rt>とき</rt></ruby>の<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>をもとに<ruby>作<rt>つく</rt></ruby>った、<ruby>一目惚<rt>ひとめぼ</rt></ruby>れの<ruby>歌<rt>うた</rt></ruby>です。', plain: 'その時の思い出をもとに作った、一目惚れの歌です。', pron: '소노 토키노 오모이데오 모토니 츠쿳타, 히토메보레노 우타데스.', ko: '그때의 추억을 바탕으로 만든, 첫눈에 반한 노래예요.', note: '〜をもとに = ~을 바탕으로/근거로. 一目惚れ(ひとめぼれ) = 첫눈에 반함!' },
       { id: 6, audio: 'audio/d2_06.mp3', lv: 'N3', yg: 'と共に', tag: '〜と共に', exprJa: '〜と共に', exprKo: '~와 함께', jp: '<ruby>俺<rt>おれ</rt></ruby>らと<ruby>共<rt>とも</rt></ruby>に<ruby>進化<rt>しんか</rt></ruby>しとる<ruby>曲<rt>きょく</rt></ruby>みたいな<ruby>感覚<rt>かんかく</rt></ruby>はあるよね。', plain: '俺らと共に進化しとる曲みたいな感覚はあるよね。', pron: '오레라토 토모니 신카시토루 쿄쿠미타이나 칸카쿠와 아루요네.', ko: '우리랑 같이 진화하고 있는 곡 같은 느낌이 있지.', note: '〜と共に = ~와 함께. 「しとる」는 「している」의 서일본(시마네현 출신!) 사투리 느낌이에요.' },
-      { id: 7, audio: 'audio/d2_07.mp3', lv: 'N3', yg: 'なんですけど', tag: '〜んですけど', exprJa: '〜んですけど', exprKo: '~인데요', jp: '<ruby>音源化<rt>おんげんか</rt></ruby>されてない<ruby>曲<rt>きょく</rt></ruby>なんですけど、ライブで<ruby>毎回<rt>まいかい</rt></ruby>やってます。', plain: '音源化されてない曲なんですけど、ライブで毎回やってます。', pron: '온겐카사레테나이 쿄쿠난데스케도, 라이브데 마이카이 얏테마스.', ko: '음원화되지 않은 곡이지만 라이브에서 매번 하고 있어요.', note: '音源化(おんげんか) = 음원 발매. 「〜なんですけど」는 인터뷰나 일상 대화에서 가장 자연스러운 연결어예요.' },
-      { id: 8, audio: 'audio/d2_08.mp3', lv: 'N3', yg: 'なっていきたい', tag: '〜ていきたい', exprJa: '〜ていきたい', exprKo: '~해 가고 싶다', jp: '<ruby>大<rt>おお</rt></ruby>きな<ruby>会場<rt>かいじょう</rt></ruby>で<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>届<rt>とど</rt></ruby>けられるようなバンドになっていきたいです。', plain: '大きな会場で音楽を届けられるようなバンドになっていきたいです。', pron: '오-키나 카이죠-데 온가쿠오 토도케라레루요-나 반도니 낫테 이키타이데스.', ko: '큰 공연장에서 음악을 전할 수 있는 밴드가 되어 가고 싶습니다.', note: '届ける(전하다) → 届けられる(전할 수 있다) + 〜ていきたい(앞으로 ~해 가고 싶다). 초창기 다짐 그대로 진짜 스타디움 밴드가 됐어요!' }
+      { id: 7, audio: 'audio/d2_07.mp3', lv: 'N3', yg: 'んですけど', tag: '〜んですけど', exprJa: '〜んですけど', exprKo: '~인데요', jp: '<ruby>音源化<rt>おんげんか</rt></ruby>されてない<ruby>曲<rt>きょく</rt></ruby>なんですけど、ライブで<ruby>毎回<rt>まいかい</rt></ruby>やってます。', plain: '音源化されてない曲なんですけど、ライブで毎回やってます。', pron: '온겐카사레테나이 쿄쿠난데스케도, 라이브데 마이카이 얏테마스.', ko: '음원화되지 않은 곡이지만 라이브에서 매번 하고 있어요.', note: '音源化(おんげんか) = 음원 발매. 「〜なんですけど」는 인터뷰나 일상 대화에서 가장 자연스러운 연결어예요.' },
+      { id: 8, audio: 'audio/d2_08.mp3', lv: 'N3', yg: 'ていきたい', tag: '〜ていきたい', exprJa: '〜ていきたい', exprKo: '~해 가고 싶다', jp: '<ruby>大<rt>おお</rt></ruby>きな<ruby>会場<rt>かいじょう</rt></ruby>で<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>届<rt>とど</rt></ruby>けられるようなバンドになっていきたいです。', plain: '大きな会場で音楽を届けられるようなバンドになっていきたいです。', pron: '오-키나 카이죠-데 온가쿠오 토도케라레루요-나 반도니 낫테 이키타이데스.', ko: '큰 공연장에서 음악을 전할 수 있는 밴드가 되어 가고 싶습니다.', note: '届ける(전하다) → 届けられる(전할 수 있다) + 〜ていきたい(앞으로 ~해 가고 싶다). 초창기 다짐 그대로 진짜 스타디움 밴드가 됐어요!' }
     ],
     quiz: [
       { q: '"ヒゲダンと略して呼ぶ"의 "略す" 뜻은?', opts: ['줄이다·약칭하다', '크게 외치다', '늘이다·길게 하다'], ans: 0, exp: 'Official髭男dism을 줄여 ヒゲダン!' },
@@ -769,7 +770,8 @@ const HIGE_DAYS = [
       { q: '"線路沿い"의 "〜沿い(ぞい)" 뜻은?', opts: ['~을 따라서·옆길', '~의 반대편', '~을 넘어서'], ans: 0, exp: '川沿い(강가), 線路沿い(철도 옆길).' },
       { q: '"なっていきたいです"의 뉘앙스는?', opts: ['이미 끝났다', '앞으로 ~해 가고 싶다', '~하면 안 된다'], ans: 1, exp: '〜ていきたい = 앞으로 꾸준히 ~해 나가고 싶다!' }
     ]
-  }
+  },
+  {"key": "d3", "kind": "원곡 가사", "metaPill": "원곡 가사 1:1 · 8문장", "label": "DAY 03 · 노래 (ノーダウト)", "badge": "♪ DAY 03 · SONG 편", "sub": "노래 하루 · 공식 인터뷰/토크 하루! 번갈아 배우는 초급~중급 8문장<br>DAY 3 곡: <b>ノーダウト</b> · Official髭男dism (フジテレビ月9ドラマ『コンフィデンスマンJP』주제가)", "videoId": "EHw005ZqCXk", "kDone": "hige_d3_done", "kBm": "hige_d3_bm", "kQuiz": "hige_d3_quiz", "segs": {"1": [17, 22], "2": [24, 29], "3": [29, 35], "4": [36, 42], "5": [43, 50], "6": [134, 141], "7": [212, 221], "8": [222, 227]}, "lines": [{"id": 1, "audio": "audio/d3_01.mp3", "lv": "N3", "yg": "噂話", "tag": "噂話", "exprJa": "噂話", "exprKo": "소문·뜬소문", "jp": "まるで<ruby>魔法<rt>まほう</rt></ruby>のように<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>まってく<ruby>噂話<rt>うわさばなし</rt></ruby>", "plain": "まるで魔法のように簡単に広まってく噂話", "pron": "마루데 마호-노 요-니 칸탄니 히로맛테쿠 우와사바나시", "ko": "마치 마법처럼 쉽게 퍼져 나가는 소문", "note": "<strong>噂話(うわさばなし)</strong> = 소문, 뜬소문. 広まってく는 広まっていく의 줄임('퍼져 간다')."}, {"id": 2, "audio": "audio/d3_02.mp3", "lv": "N2", "yg": "もんじゃない", "tag": "〜もんじゃない", "exprJa": "〜もんじゃない", "exprKo": "~한 게 아니다", "jp": "<ruby>偏見<rt>へんけん</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>にピュアも<ruby>正義<rt>せいぎ</rt></ruby>もあったもんじゃない", "plain": "偏見を前にピュアも正義もあったもんじゃない", "pron": "헨켄오 마에니 퓨어모 세이기모 앗타몬쟈나이", "ko": "편견 앞에서는 순수도 정의도 있을 수가 없어", "note": "<strong>〜もんじゃない</strong>는 〜ものじゃない의 구어형으로 '~할 게 못 된다, ~일 수 없다'는 강한 부정이에요."}, {"id": 3, "audio": "audio/d3_03.mp3", "lv": "N3", "yg": "放題", "tag": "〜放題", "exprJa": "〜放題", "exprKo": "마음껏 ~하기", "jp": "<ruby>仕方<rt>しかた</rt></ruby>ない どうしようもない そう<ruby>言<rt>い</rt></ruby>ってわがまま<ruby>放題<rt>ほうだい</rt></ruby><ruby>大人<rt>おとな</rt></ruby>たち", "plain": "仕方ない どうしようもない そう言ってわがまま放題大人たち", "pron": "시카타나이 도-시요-모나이 소- 잇테 와가마마 호-다이 오토나타치", "ko": "어쩔 수 없다, 어떻게 할 수도 없다고 말하며 제멋대로인 어른들", "note": "<strong>わがまま放題</strong> = 제멋대로 하기. 名詞·ます형 + 放題 = '마음껏 ~하기'(食べ放題 = 무한리필)."}, {"id": 4, "audio": "audio/d3_04.mp3", "lv": "N3", "yg": "別にかまわない", "tag": "別にかまわない", "exprJa": "別にかまわない", "exprKo": "딱히 상관없다", "jp": "どうぞご<ruby>自由<rt>じゆう</rt></ruby>に <ruby>嫌<rt>きら</rt></ruby>ってくれて<ruby>別<rt>べつ</rt></ruby>にかまわない", "plain": "どうぞご自由に 嫌ってくれて別にかまわない", "pron": "도-조 고지유-니 키랏테쿠레테 베츠니 카마와나이", "ko": "마음껏 미워해도 별로 상관없어", "note": "<strong>別に〜ない</strong> = 딱히 ~않다. <strong>〜てくれて</strong>는 '~해 주고서', 여기선 '미워해 줘도'라는 뉘앙스예요."}, {"id": 5, "audio": "audio/d3_05.mp3", "lv": "N2", "yg": "知るよしもない", "tag": "知るよしもない", "exprJa": "知るよしもない", "exprKo": "알 리가 없다", "jp": "<ruby>誰<rt>だれ</rt></ruby>も ハリボテと <ruby>知<rt>し</rt></ruby>るよしもない <ruby>完璧<rt>かんぺき</rt></ruby>な Lie and lie", "plain": "誰も ハリボテと 知るよしもない 完璧な Lie and lie", "pron": "다레모 하리보테토 시루요시모나이 칸페키나 라이 앤드 라이", "ko": "아무도 속이 빈 가짜인 줄 알 리가 없어, 완벽한 거짓말", "note": "<strong>ハリボテ</strong> = 겉만 번지르르한 가짜. <strong>知るよしもない</strong> = '알 리가 없다'(よし = 방법·수단)."}, {"id": 6, "audio": "audio/d3_06.mp3", "lv": "N3", "yg": "それ以外", "tag": "それ以外", "exprJa": "それ以外", "exprKo": "그것 말고·그 외", "jp": "<ruby>怪<rt>あや</rt></ruby>しい おかしい それ<ruby>以外<rt>いがい</rt></ruby>なにも<ruby>感<rt>かん</rt></ruby>じられない<ruby>私<rt>わたし</rt></ruby>", "plain": "怪しい おかしい それ以外なにも感じられない私", "pron": "아야시이 오카시이 소레이가이 나니모 칸지라레나이 와타시", "ko": "수상해, 이상해, 그것 말고는 아무것도 느껴지지 않는 나", "note": "<strong>それ以外(いがい)</strong> = 그 외, 그것 말고. 感じられない는 感じる의 가능형 부정('느껴지지 않는다')."}, {"id": 7, "audio": "audio/d3_07.mp3", "lv": "N2", "yg": "デマカセ", "tag": "デマカセ", "exprJa": "デマカセ", "exprKo": "헛소리·거짓말", "jp": "<ruby>早<rt>はや</rt></ruby>くデマカセに<ruby>気<rt>き</rt></ruby>づいて <ruby>騙<rt>だま</rt></ruby>してたわけに<ruby>気<rt>き</rt></ruby>づいて", "plain": "早くデマカセに気づいて 騙してたわけに気づいて", "pron": "하야쿠 데마카세니 키즈이테 다마시테타 와케니 키즈이테", "ko": "어서 헛소리인 걸 눈치채고, 속여 온 속내도 알아차려", "note": "<strong>デマカセ</strong> = 터무니없는 거짓말. <strong>気づく</strong> = 눈치채다. 騙してたわけ = '속여 온 속셈/이유'."}, {"id": 8, "audio": "audio/d3_08.mp3", "lv": "N3", "yg": "目を覚ます", "tag": "目を覚ます", "exprJa": "目を覚ます", "exprKo": "눈을 뜨다·정신을 차리다", "jp": "<ruby>目<rt>め</rt></ruby>を<ruby>覚<rt>さ</rt></ruby>まして <ruby>笑<rt>わら</rt></ruby>って one more time", "plain": "目を覚まして 笑って one more time", "pron": "메오 사마시테 와랏테 원 모어 타임", "ko": "눈을 뜨고 웃어, 한 번 더", "note": "<strong>目を覚ます(めをさます)</strong> = 잠에서 깨다, 정신을 차리다. 笑って는 笑う의 て형."}], "quiz": [{"q": "「偏見を前にピュアも正義もあったもんじゃない」の「〜もんじゃない」の意味は?", "opts": ["~할 수 있다", "~할 게 못 된다", "~하고 싶다", "~해도 된다"], "ans": 1, "exp": "〜もんじゃない = 있을 수가 없다, ~할 게 못 된다!"}, {"q": "「わがまま放題」の「〜放題」の意味は?", "opts": ["마음껏 ~하기", "전혀 ~하지 않기", "~한 척하기", "~할 때까지"], "ans": 0, "exp": "名詞·ます형 + 放題 = 마음껏 ~하기 (食べ放題 = 무한리필)."}, {"q": "「別にかまわない」の意味は?", "opts": ["매우 화난다", "꼭 해야 한다", "딱히 상관없다", "절대 안 된다"], "ans": 2, "exp": "別に〜ない = 딱히 ~않다."}, {"q": "「知るよしもない」の意味は?", "opts": ["이미 알고 있다", "알 리가 없다", "알고 싶어 한다", "물어봐야 한다"], "ans": 1, "exp": "知るよしもない = 알 리가 없다, 알 도리가 없다."}]}
 ];
 let currentHigeIdx = HIGE_DAYS.length - 1;
 const higeSelect = document.getElementById("daySelect");
@@ -788,9 +790,10 @@ function applyHigeDay(idx) {
   const mp = document.getElementById("dayMetaPill");
   if (mp) mp.textContent = d.metaPill || (higeKindOf(d) + " · " + d.lines.length + "문장");
   const sub = document.querySelector(".sub"); if (sub) sub.innerHTML = d.sub;
-  const l1 = document.getElementById("src01"), l2 = document.getElementById("src02");
+  const l1 = document.getElementById("src01"), l2 = document.getElementById("src02"), l3 = document.getElementById("src03");
   if (l1) l1.classList.toggle("hidden", d.key !== "d1");
   if (l2) l2.classList.toggle("hidden", d.key !== "d2");
+  if (l3) l3.classList.toggle("hidden", d.key !== "d3");
   LINES.length = 0; d.lines.forEach(x => LINES.push(x));
   QUIZ.length = 0; d.quiz.forEach(x => QUIZ.push(x));
   doneSet = new Set(JSON.parse(localStorage.getItem(d.kDone) || '[]'));
@@ -836,7 +839,7 @@ let ytReady = false;
 var ytLoopOn = true;
 var ytActiveSeg = null;
 let ytLoopTimer = null;
-window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {1:[1.8,6.4],2:[10.4,12.9],3:[41.5,45.4],4:[50.1,54.3],5:[55.7,59.7],6:[114.7,117.8],7:[126.3,130.6],8:[236.4,247.3]};
+window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"1": [17,22],"2": [24,29],"3": [29,35],"4": [36,42],"5": [43,50],"6": [134,141],"7": [212,221],"8": [222,227]};
 
 function stopCardAudio() {
   try { if (typeof audio !== 'undefined' && audio) audio.pause(); if (typeof seqQueue !== 'undefined') seqQueue = []; } catch (e) {}
@@ -995,18 +998,18 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     : "🔁 선택 문장 구간 반복 OFF";
 });
 </script>
-<div class="lec-modal" id="lecModal" role="dialog" aria-modal="true" aria-label="DAY 2 원포인트 미니 강의">
+<div class="lec-modal" id="lecModal" role="dialog" aria-modal="true" aria-label="DAY 3 원포인트 미니 강의">
   <div class="lec-sheet" id="lecSheet">
     <div class="lec-hdr">
-      <b>🎓 DAY 2 원포인트 미니 강의</b>
+      <b>🎓 DAY 3 원포인트 미니 강의</b>
       <button class="lec-close" id="lecCloseBtn" type="button">닫기 ✕</button>
     </div>
     <div class="lec-player">
       <div class="lec-ptop">
         <button class="lec-play" id="lecPlayBtn" type="button">▶</button>
         <div style="flex:1;min-width:0">
-          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (3분 07초)</div>
-          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">3:07</span></div>
+          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (2:11)</div>
+          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">2:11</span></div>
         </div>
       </div>
       <div class="lec-bar-wrap" id="lecBarWrap"><div class="lec-bar-bg"><div class="lec-bar-fill" id="lecBarFill"></div></div></div>
@@ -1020,49 +1023,49 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
       </div>
       <div class="lec-secs">
         <button class="lec-sbtn on" data-lecjump="0" type="button">인트로</button>
-        <button class="lec-sbtn" data-lecjump="1" type="button">① 〜沿い</button>
-        <button class="lec-sbtn" data-lecjump="2" type="button">② をもとに</button>
-        <button class="lec-sbtn" data-lecjump="3" type="button">③ んですけど</button>
+        <button class="lec-sbtn" data-lecjump="1" type="button">① 〜もんじゃない</button>
+        <button class="lec-sbtn" data-lecjump="2" type="button">② 別にかまわない</button>
+        <button class="lec-sbtn" data-lecjump="3" type="button">③ 知るよしもない</button>
       </div>
     </div>
     <div class="lec-cards">
       <div class="lec-card" id="lecCard1">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 1 · #4</span><button class="lec-jump" data-lecjump="1" type="button">이 부분 듣기 ▶</button></div>
-        <div class="lec-jp"><ruby>高校<rt>こうこう</rt></ruby><ruby>時代<rt>じだい</rt></ruby>、ずっとその<span class="lec-hl"><ruby>線路沿<rt>せんろぞい</rt></ruby>い<svg class="lec-mark" viewBox="0 0 150 12" preserveAspectRatio="none"><path d="M2,8 Q48,2 96,7 T148,5"/></svg></span>を<ruby>通<rt>かよ</rt></ruby>ってたんです。</div>
-        <div class="lec-ko">고등학생 때 계속 그 철도 옆길로 통학했어요.</div>
-        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx">명사 뒤에 <b>〜<ruby>沿<rt>ぞ</rt></ruby>い</b>를 붙이면 “~을 따라, ~옆”이라는 뜻이에요. <b><ruby>川沿<rt>かわぞい</rt></ruby>い</b>(강 옆), <b><ruby>海沿<rt>うみぞい</rt></ruby>い</b>(바닷가), <b><ruby>道沿<rt>みちぞい</rt></ruby>い</b>(길 옆)처럼 바로 써먹을 수 있어요.</div></div>
-        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b><ruby>川沿<rt>かわぞい</rt></ruby>いを<ruby>歩<rt>ある</rt></ruby>く</b><span>강을 따라 걷다</span></div><div class="lec-exi"><b><ruby>海沿<rt>うみぞい</rt></ruby>いの<ruby>道<rt>みち</rt></ruby></b><span>바닷가 길</span></div></div>
+        <div class="lec-head"><span class="lec-badge">POINT 1 · #2</span><button class="lec-jump" data-lecjump="1" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-jp"><ruby>偏見<rt>へんけん</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>にピュアも<ruby>正義<rt>せいぎ</rt></ruby>もあった<span class="lec-hl">もんじゃない<svg class="lec-mark" viewBox="0 0 130 12" preserveAspectRatio="none"><path d="M2,8 Q44,2 86,7 T128,5"/></svg></span></div>
+        <div class="lec-ko">편견 앞에서는 순수도 정의도 있을 수가 없어</div>
+        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b><ruby>偏見<rt>へんけん</rt></ruby></b> = 편견. <b>〜もんじゃない</b>(=ものじゃない) = “~할 게 못 된다, 있을 수가 없다”. <b>あったもんじゃない</b> = 전혀 있을 수 없다!</div></div>
+        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b>ありえたもんじゃない</b><span>있을 수가 없어</span></div><div class="lec-exi"><b><ruby>笑<rt>わら</rt></ruby>えるもんじゃない</b><span>웃을 일이 못 돼</span></div></div>
       </div>
       <div class="lec-card" id="lecCard2">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 2 · #5</span><button class="lec-jump" data-lecjump="2" type="button">이 부분 듣기 ▶</button></div>
-        <div class="lec-jp">その<ruby>時<rt>とき</rt></ruby>の<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby><span class="lec-hl">をもとに<ruby>作<rt>つく</rt></ruby>った<svg class="lec-mark" viewBox="0 0 150 12" preserveAspectRatio="none"><path d="M2,8 Q48,2 96,7 T148,5"/></svg></span>、<ruby>一目惚<rt>ひとめぼ</rt></ruby>れの<ruby>歌<rt>うた</rt></ruby>です。</div>
-        <div class="lec-ko">그때의 추억을 바탕으로 만든, 첫눈에 반한 노래예요.</div>
-        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b>〜をもとに</b>는 “~을 바탕으로”라는 뜻이에요. 경험이나 자료를 근거로 무언가를 만들 때 써요. <b><ruby>一目惚<rt>ひとめぼ</rt></ruby>れ</b>는 “첫눈에 반함”!</div></div>
-        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b><ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>をもとに<ruby>書<rt>か</rt></ruby>いた<ruby>歌<rt>うた</rt></ruby></b><span>추억을 바탕으로 쓴 노래</span></div><div class="lec-exi"><b><ruby>事実<rt>じじつ</rt></ruby>をもとに<ruby>話<rt>はな</rt></ruby>す</b><span>사실을 바탕으로 말하다</span></div></div>
+        <div class="lec-head"><span class="lec-badge">POINT 2 · #4</span><button class="lec-jump" data-lecjump="2" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-jp">どうぞご<ruby>自由<rt>じゆう</rt></ruby>に <ruby>嫌<rt>きら</rt></ruby>ってくれて<span class="lec-hl"><ruby>別<rt>べつ</rt></ruby>にかまわない<svg class="lec-mark" viewBox="0 0 150 12" preserveAspectRatio="none"><path d="M2,8 Q48,2 96,7 T148,5"/></svg></span></div>
+        <div class="lec-ko">마음껏 미워해도 별로 상관없어</div>
+        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b><ruby>別<rt>べつ</rt></ruby>に〜ない</b> = “딱히 ~않다”. <b>〜てくれて</b>는 “~해 줘서/줘도”. <b>かまわない</b> = 상관없다, 괜찮다.</div></div>
+        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b><ruby>嫌<rt>きら</rt></ruby>われたって、<ruby>別<rt>べつ</rt></ruby>にかまわない</b><span>미움받아도 상관없어</span></div><div class="lec-exi"><b><ruby>遅<rt>おく</rt></ruby>れても<ruby>別<rt>べつ</rt></ruby>にかまわない</b><span>늦어도 상관없어</span></div></div>
       </div>
       <div class="lec-card" id="lecCard3">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 3 · #7</span><button class="lec-jump" data-lecjump="3" type="button">이 부분 듣기 ▶</button></div>
-        <div class="lec-jp"><ruby>音源化<rt>おんげんか</rt></ruby>されてない<ruby>曲<rt>きょく</rt></ruby><span class="lec-hl">なんですけど<svg class="lec-mark" viewBox="0 0 140 12" preserveAspectRatio="none"><path d="M2,8 Q46,2 92,7 T138,5"/></svg></span>、ライブで<ruby>毎回<rt>まいかい</rt></ruby>やってます。</div>
-        <div class="lec-ko">음원으로는 안 나온 곡인데요, 라이브에서 매번 하고 있어요.</div>
-        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b>〜んですけど</b>는 앞 내용을 부드럽게 소개하고 뒤 내용으로 이어 주는 표현이에요. 인터뷰·일상 대화에서 말문을 여는 데 정말 자주 써요.</div></div>
-        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b>これ、<ruby>友<rt>とも</rt></ruby>だちなんですけど</b><span>이 사람, 제 친구인데요</span></div><div class="lec-exi"><b>ちょっと<ruby>聞<rt>き</rt></ruby>きたいんですけど</b><span>잠깐 물어보고 싶은 게 있는데요</span></div></div>
+        <div class="lec-head"><span class="lec-badge">POINT 3 · #5</span><button class="lec-jump" data-lecjump="3" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-jp"><ruby>誰<rt>だれ</rt></ruby>も ハリボテと <span class="lec-hl"><ruby>知<rt>し</rt></ruby>るよしもない<svg class="lec-mark" viewBox="0 0 140 12" preserveAspectRatio="none"><path d="M2,8 Q46,2 92,7 T138,5"/></svg></span></div>
+        <div class="lec-ko">아무도 속이 빈 가짜인 줄 알 리가 없어</div>
+        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b>ハリボテ</b> = 겉만 번지르르한 가짜. <b><ruby>知<rt>し</rt></ruby>るよしもない</b> = “알 리가 없다, 알 도리가 없다”. 사전형 + <b>よしもない</b>!</div></div>
+        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b>そんなこと、<ruby>知<rt>し</rt></ruby>るよしもない</b><span>그런 건 알 리가 없어</span></div><div class="lec-exi"><b><ruby>結果<rt>けっか</rt></ruby>はまだ<ruby>知<rt>し</rt></ruby>るよしもない</b><span>결과는 아직 알 수 없어</span></div></div>
       </div>
     </div>
   </div>
 </div>
-<audio id="lecAudio" src="audio/d2-lecture.mp3" preload="metadata"></audio>
+<audio id="lecAudio" src="audio/d3-lecture.mp3" preload="metadata"></audio>
 <script>
 (function(){
   const SECS = [
     { idx: 0, start: 0.0, label: "인트로 · 오늘의 핵심 3가지" },
-    { idx: 1, start: 22.90, exAt: 55.74, label: "① 〜沿い (線路沿い)" },
-    { idx: 2, start: 65.52, exAt: 101.27, label: "② 〜をもとに (~을 바탕으로)" },
-    { idx: 3, start: 118.90, exAt: 161.29, label: "③ 〜んですけど" }
+    { idx: 1, start: 17.87, exAt: 54.3, label: "① 〜もんじゃない (~할 게 못 된다)" },
+    { idx: 2, start: 57.82, exAt: 88.65, label: "② 嫌ってくれて別にかまわない (미워해도 상관없다)" },
+    { idx: 3, start: 93.68, exAt: 123.78, label: "③ 知るよしもない (알 리가 없다)" }
   ];
-  const TOTAL = 187.71;
+  const TOTAL = 131.48;
   const modal = document.getElementById("lecModal");
   const openBtn = document.getElementById("lecOpenBtn");
   const closeBtn = document.getElementById("lecCloseBtn");
@@ -1122,7 +1125,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
       if (act.idx >= 1 && cards[act.idx]) cards[act.idx].scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }
-  function isLatestDay(){ return typeof HIGE_DAYS !== "undefined" && !!HIGE_DAYS[currentHigeIdx] && HIGE_DAYS[currentHigeIdx].key === "d2"; }
+  function isLatestDay(){ return typeof HIGE_DAYS !== "undefined" && !!HIGE_DAYS[currentHigeIdx] && HIGE_DAYS[currentHigeIdx].key === "d3"; }
   function refreshLecBtn(){
     const ok = isLatestDay();
     if (openBtn) openBtn.classList.toggle("hidden", !ok);
