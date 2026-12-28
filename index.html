@@ -419,6 +419,17 @@
   .yt-speed-val { min-width:27px; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:#F4ECDB; font-variant-numeric:tabular-nums; line-height:1; }
   .yt-play-btn { flex:1 1 auto; min-width:54px; padding:0 6px; background:#DC2626; border-color:#DC2626; color:#FFFFFF; font-size:10.5px; }
   .yt-play-btn.is-playing { background:#991B1B; border-color:#991B1B; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
+
+  /* === 컨트롤러 폭 재조정 v4 (2026-12-28): 재생 54px 고정 + 속도 −/+ 28px 이상 확대 === */
+  .yt-speedgrp { flex:1 1 84px; min-width:84px; max-width:160px; }
+  .yt-speed-btn { flex:1 1 0; width:auto; min-width:28px; }
+  .yt-speed-val { flex:0 0 26px; min-width:26px; }
+  .yt-play-btn { flex:0 0 54px; width:54px; min-width:54px; max-width:54px; padding:0 2px; }
+  @media (max-width: 380px) {
+    .yt-slim-row { gap:2px; }
+    .yt-pill-btn { padding:0 2px; }
+    .yt-embed-card { padding-left:8px; padding-right:8px; }
+  }
   .yt-sync-toggle.active { background:#E0B860; border-color:#E0B860; color:#1A1306; }
   .yt-sync-adj { display:flex; flex-direction:column; gap:4px; width:100%; min-width:0; padding:5px 6px; border-radius:8px; border:1px dashed rgba(224,184,96,.4); background:#141d2e; box-sizing:border-box; }
   .yt-sync-adj[hidden] { display:none !important; }
@@ -504,7 +515,7 @@
   <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
   <div class="yt-ctrl-row">
     <div class="yt-slim-row">
-      <button class="yt-pill-btn yt-loop-btn active" id="ytLoopSeg" type="button" aria-pressed="true">반복ON</button>
+      <button class="yt-pill-btn yt-loop-btn active" id="ytLoopSeg" type="button" aria-pressed="true">반복</button>
       <div class="yt-speedgrp" aria-label="영상 배속">
         <button class="yt-speed-btn" id="ytSpeedMinus" type="button" aria-label="배속 낮추기">−</button>
         <span class="yt-speed-val" id="ytSpeedVal">1.0x</span>
@@ -807,7 +818,7 @@ const HIGE_DAYS = [
     sub: "노래 하루 · 공식 인터뷰/토크 하루! 번갈아 배우는 초급~중급 8문장<br>DAY 1 곡: <b>Pretender</b> · Official髭男dism",
     videoId: "TQ8WlA2GXbk",
     kDone: "hige_d1_done", kBm: "hige_d1_bm", kQuiz: "hige_d1_quiz",
-    segs: {1:[30.7,39.2],2:[40.7,48.2],3:[48.7,57.2],4:[67.7,74.2],5:[93.7,100.2],6:[115.7,119.2],7:[119.7,127],8:[126.7,137.2]},
+    segs: {"1": [31.2, 37.2], "2": [41.7, 47.2], "3": [50.7, 57.2], "4": [67.7, 72.7], "5": [94.2, 98.7], "6": [115.7, 119.7], "7": [119.7, 126], "8": [126.2, 137.2]},
     lines: HIGE_D1_LINES,
     quiz: HIGE_D1_QUIZ
   },
@@ -820,7 +831,7 @@ const HIGE_DAYS = [
     sub: "노래 하루 · 공식 인터뷰/토크 하루! 번갈아 배우는 초급~중급 8문장<br>DAY 2 토크: <b>Official髭男dism - Interview</b> (YouTube Music Foundry)",
     videoId: "nntNy67diYQ",
     kDone: "hige_d2_done", kBm: "hige_d2_bm", kQuiz: "hige_d2_quiz",
-    segs: {1:[0.7,7.2],2:[9.7,14.2],3:[40.7,46.2],4:[49.7,55],5:[54.7,60.2],6:[73.7,78.2],7:[84.7,90.2],8:[155.7,167.2]},
+    segs: {"1": [3.2, 6.7], "2": [9.7, 14.2], "3": [40.7, 47.2], "4": [50.2, 54], "5": [54.7, 60.2], "6": [74.7, 78.2], "7": [85.7, 90.2], "8": [156.2, 167.2]},
     lines: [
       { id: 1, audio: 'audio/d2_01.mp3', lv: 'N3', yg: 'と略して', tag: '〜と略して', exprJa: '〜と略して', exprKo: '~라고 줄여서', jp: 'ヒゲダンと<ruby>略<rt>りゃく</rt></ruby>して<ruby>呼<rt>よ</rt></ruby>んでもらってるんですけど。', plain: 'ヒゲダンと略して呼んでもらってるんですけど。', pron: '히게단토 랴쿠시테 욘데 모랏테룬데스케도.', ko: '히게단이라고 줄여서 불러 주시는데요.', note: '略す(りゃくす) = 줄이다, 약칭하다. 「〜てもらう」는 팬들에게 고마움을 담아 "~해 주시다"라고 표현한 거예요.' },
       { id: 2, audio: 'audio/d2_02.mp3', lv: 'N3', yg: 'たのは', tag: '〜たのは', exprJa: '〜たのは', exprKo: '~한 것은', jp: 'バンド<ruby>名<rt>めい</rt></ruby>をつけたのは、この<ruby>楢﨑<rt>ならざき</rt></ruby><ruby>誠<rt>まこと</rt></ruby>くんです。', plain: 'バンド名をつけたのは、この楢﨑誠くんです。', pron: '반도메-오 츠케타노와, 코노 나라자키 마코토쿤데스.', ko: '밴드 이름을 지은 건 여기 있는 나라자키 마코토 군입니다.', note: '名前をつける = 이름을 짓다. 「〜たのは … です」는 강조 구문으로 "~한 사람은 바로 …입니다!"' },
@@ -838,7 +849,7 @@ const HIGE_DAYS = [
       { q: '"なっていきたいです"의 뉘앙스는?', opts: ['이미 끝났다', '앞으로 ~해 가고 싶다', '~하면 안 된다'], ans: 1, exp: '〜ていきたい = 앞으로 꾸준히 ~해 나가고 싶다!' }
     ]
   },
-  {"key": "d3", "kind": "원곡 가사", "metaPill": "원곡 가사 1:1 · 8문장", "label": "DAY 03 · 노래 (ノーダウト)", "badge": "♪ DAY 03 · SONG 편", "sub": "노래 하루 · 공식 인터뷰/토크 하루! 번갈아 배우는 초급~중급 8문장<br>DAY 3 곡: <b>ノーダウト</b> · Official髭男dism (フジテレビ月9ドラマ『コンフィデンスマンJP』주제가)", "videoId": "EHw005ZqCXk", "kDone": "hige_d3_done", "kBm": "hige_d3_bm", "kQuiz": "hige_d3_quiz", "segs": {"1": [17.7,24], "2": [23.7,30], "3": [29.7,37], "4": [36.7,43.2], "5": [49.7,56.2], "6": [93.7,102.2], "7": [131.7,142.5], "8": [141.7,148.2]}, "lines": [{"id": 1, "audio": "audio/d3_01.mp3", "lv": "N3", "yg": "噂話", "tag": "噂話", "exprJa": "噂話", "exprKo": "소문·뜬소문", "jp": "まるで<ruby>魔法<rt>まほう</rt></ruby>のように<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>まってく<ruby>噂話<rt>うわさばなし</rt></ruby>", "plain": "まるで魔法のように簡単に広まってく噂話", "pron": "마루데 마호-노 요-니 칸탄니 히로맛테쿠 우와사바나시", "ko": "마치 마법처럼 쉽게 퍼져 나가는 소문", "note": "<strong>噂話(うわさばなし)</strong> = 소문, 뜬소문. 広まってく는 広まっていく의 줄임('퍼져 간다')."}, {"id": 2, "audio": "audio/d3_02.mp3", "lv": "N2", "yg": "もんじゃない", "tag": "〜もんじゃない", "exprJa": "〜もんじゃない", "exprKo": "~한 게 아니다", "jp": "<ruby>偏見<rt>へんけん</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>にピュアも<ruby>正義<rt>せいぎ</rt></ruby>もあったもんじゃない", "plain": "偏見を前にピュアも正義もあったもんじゃない", "pron": "헨켄오 마에니 퓨어모 세이기모 앗타몬쟈나이", "ko": "편견 앞에서는 순수도 정의도 있을 수가 없어", "note": "<strong>〜もんじゃない</strong>는 〜ものじゃない의 구어형으로 '~할 게 못 된다, ~일 수 없다'는 강한 부정이에요."}, {"id": 3, "audio": "audio/d3_03.mp3", "lv": "N3", "yg": "放題", "tag": "〜放題", "exprJa": "〜放題", "exprKo": "마음껏 ~하기", "jp": "<ruby>仕方<rt>しかた</rt></ruby>ない どうしようもない そう<ruby>言<rt>い</rt></ruby>ってわがまま<ruby>放題<rt>ほうだい</rt></ruby><ruby>大人<rt>おとな</rt></ruby>たち", "plain": "仕方ない どうしようもない そう言ってわがまま放題大人たち", "pron": "시카타나이 도-시요-모나이 소- 잇테 와가마마 호-다이 오토나타치", "ko": "어쩔 수 없다, 어떻게 할 수도 없다고 말하며 제멋대로인 어른들", "note": "<strong>わがまま放題</strong> = 제멋대로 하기. 名詞·ます형 + 放題 = '마음껏 ~하기'(食べ放題 = 무한리필)."}, {"id": 4, "audio": "audio/d3_04.mp3", "lv": "N3", "yg": "別にかまわない", "tag": "別にかまわない", "exprJa": "別にかまわない", "exprKo": "딱히 상관없다", "jp": "どうぞご<ruby>自由<rt>じゆう</rt></ruby>に <ruby>嫌<rt>きら</rt></ruby>ってくれて<ruby>別<rt>べつ</rt></ruby>にかまわない", "plain": "どうぞご自由に 嫌ってくれて別にかまわない", "pron": "도-조 고지유-니 키랏테쿠레테 베츠니 카마와나이", "ko": "마음껏 미워해도 별로 상관없어", "note": "<strong>別に〜ない</strong> = 딱히 ~않다. <strong>〜てくれて</strong>는 '~해 주고서', 여기선 '미워해 줘도'라는 뉘앙스예요."}, {"id": 5, "audio": "audio/d3_05.mp3", "lv": "N2", "yg": "知るよしもない", "tag": "知るよしもない", "exprJa": "知るよしもない", "exprKo": "알 리가 없다", "jp": "<ruby>誰<rt>だれ</rt></ruby>も ハリボテと <ruby>知<rt>し</rt></ruby>るよしもない <ruby>完璧<rt>かんぺき</rt></ruby>な Lie and lie", "plain": "誰も ハリボテと 知るよしもない 完璧な Lie and lie", "pron": "다레모 하리보테토 시루요시모나이 칸페키나 라이 앤드 라이", "ko": "아무도 속이 빈 가짜인 줄 알 리가 없어, 완벽한 거짓말", "note": "<strong>ハリボテ</strong> = 겉만 번지르르한 가짜. <strong>知るよしもない</strong> = '알 리가 없다'(よし = 방법·수단)."}, {"id": 6, "audio": "audio/d3_06.mp3", "lv": "N3", "yg": "それ以外", "tag": "それ以外", "exprJa": "それ以外", "exprKo": "그것 말고·그 외", "jp": "<ruby>怪<rt>あや</rt></ruby>しい おかしい それ<ruby>以外<rt>いがい</rt></ruby>なにも<ruby>感<rt>かん</rt></ruby>じられない<ruby>私<rt>わたし</rt></ruby>", "plain": "怪しい おかしい それ以外なにも感じられない私", "pron": "아야시이 오카시이 소레이가이 나니모 칸지라레나이 와타시", "ko": "수상해, 이상해, 그것 말고는 아무것도 느껴지지 않는 나", "note": "<strong>それ以外(いがい)</strong> = 그 외, 그것 말고. 感じられない는 感じる의 가능형 부정('느껴지지 않는다')."}, {"id": 7, "audio": "audio/d3_07.mp3", "lv": "N2", "yg": "デマカセ", "tag": "デマカセ", "exprJa": "デマカセ", "exprKo": "헛소리·거짓말", "jp": "<ruby>早<rt>はや</rt></ruby>くデマカセに<ruby>気<rt>き</rt></ruby>づいて <ruby>騙<rt>だま</rt></ruby>してたわけに<ruby>気<rt>き</rt></ruby>づいて", "plain": "早くデマカセに気づいて 騙してたわけに気づいて", "pron": "하야쿠 데마카세니 키즈이테 다마시테타 와케니 키즈이테", "ko": "어서 헛소리인 걸 눈치채고, 속여 온 속내도 알아차려", "note": "<strong>デマカセ</strong> = 터무니없는 거짓말. <strong>気づく</strong> = 눈치채다. 騙してたわけ = '속여 온 속셈/이유'."}, {"id": 8, "audio": "audio/d3_08.mp3", "lv": "N3", "yg": "目を覚ます", "tag": "目を覚ます", "exprJa": "目を覚ます", "exprKo": "눈을 뜨다·정신을 차리다", "jp": "<ruby>目<rt>め</rt></ruby>を<ruby>覚<rt>さ</rt></ruby>まして <ruby>笑<rt>わら</rt></ruby>って one more time", "plain": "目を覚まして 笑って one more time", "pron": "메오 사마시테 와랏테 원 모어 타임", "ko": "눈을 뜨고 웃어, 한 번 더", "note": "<strong>目を覚ます(めをさます)</strong> = 잠에서 깨다, 정신을 차리다. 笑って는 笑う의 て형."}], "quiz": [{"q": "「偏見を前にピュアも正義もあったもんじゃない」の「〜もんじゃない」の意味は?", "opts": ["~할 수 있다", "~할 게 못 된다", "~하고 싶다", "~해도 된다"], "ans": 1, "exp": "〜もんじゃない = 있을 수가 없다, ~할 게 못 된다!"}, {"q": "「わがまま放題」の「〜放題」の意味は?", "opts": ["마음껏 ~하기", "전혀 ~하지 않기", "~한 척하기", "~할 때까지"], "ans": 0, "exp": "名詞·ます형 + 放題 = 마음껏 ~하기 (食べ放題 = 무한리필)."}, {"q": "「別にかまわない」の意味は?", "opts": ["매우 화난다", "꼭 해야 한다", "딱히 상관없다", "절대 안 된다"], "ans": 2, "exp": "別に〜ない = 딱히 ~않다."}, {"q": "「知るよしもない」の意味は?", "opts": ["이미 알고 있다", "알 리가 없다", "알고 싶어 한다", "물어봐야 한다"], "ans": 1, "exp": "知るよしもない = 알 리가 없다, 알 도리가 없다."}]}
+  {"key": "d3", "kind": "원곡 가사", "metaPill": "원곡 가사 1:1 · 8문장", "label": "DAY 03 · 노래 (ノーダウト)", "badge": "♪ DAY 03 · SONG 편", "sub": "노래 하루 · 공식 인터뷰/토크 하루! 번갈아 배우는 초급~중급 8문장<br>DAY 3 곡: <b>ノーダウト</b> · Official髭男dism (フジテレビ月9ドラマ『コンフィデンスマンJP』주제가)", "videoId": "EHw005ZqCXk", "kDone": "hige_d3_done", "kBm": "hige_d3_bm", "kQuiz": "hige_d3_quiz", "segs": {"1": [17.7, 24], "2": [24.2, 30], "3": [29.7, 37], "4": [37.2, 42.7], "5": [50.2, 57.2], "6": [93.7, 101.2], "7": [132.2, 138.5], "8": [142.2, 149.7]}, "lines": [{"id": 1, "audio": "audio/d3_01.mp3", "lv": "N3", "yg": "噂話", "tag": "噂話", "exprJa": "噂話", "exprKo": "소문·뜬소문", "jp": "まるで<ruby>魔法<rt>まほう</rt></ruby>のように<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>まってく<ruby>噂話<rt>うわさばなし</rt></ruby>", "plain": "まるで魔法のように簡単に広まってく噂話", "pron": "마루데 마호-노 요-니 칸탄니 히로맛테쿠 우와사바나시", "ko": "마치 마법처럼 쉽게 퍼져 나가는 소문", "note": "<strong>噂話(うわさばなし)</strong> = 소문, 뜬소문. 広まってく는 広まっていく의 줄임('퍼져 간다')."}, {"id": 2, "audio": "audio/d3_02.mp3", "lv": "N2", "yg": "もんじゃない", "tag": "〜もんじゃない", "exprJa": "〜もんじゃない", "exprKo": "~한 게 아니다", "jp": "<ruby>偏見<rt>へんけん</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>にピュアも<ruby>正義<rt>せいぎ</rt></ruby>もあったもんじゃない", "plain": "偏見を前にピュアも正義もあったもんじゃない", "pron": "헨켄오 마에니 퓨어모 세이기모 앗타몬쟈나이", "ko": "편견 앞에서는 순수도 정의도 있을 수가 없어", "note": "<strong>〜もんじゃない</strong>는 〜ものじゃない의 구어형으로 '~할 게 못 된다, ~일 수 없다'는 강한 부정이에요."}, {"id": 3, "audio": "audio/d3_03.mp3", "lv": "N3", "yg": "放題", "tag": "〜放題", "exprJa": "〜放題", "exprKo": "마음껏 ~하기", "jp": "<ruby>仕方<rt>しかた</rt></ruby>ない どうしようもない そう<ruby>言<rt>い</rt></ruby>ってわがまま<ruby>放題<rt>ほうだい</rt></ruby><ruby>大人<rt>おとな</rt></ruby>たち", "plain": "仕方ない どうしようもない そう言ってわがまま放題大人たち", "pron": "시카타나이 도-시요-모나이 소- 잇테 와가마마 호-다이 오토나타치", "ko": "어쩔 수 없다, 어떻게 할 수도 없다고 말하며 제멋대로인 어른들", "note": "<strong>わがまま放題</strong> = 제멋대로 하기. 名詞·ます형 + 放題 = '마음껏 ~하기'(食べ放題 = 무한리필)."}, {"id": 4, "audio": "audio/d3_04.mp3", "lv": "N3", "yg": "別にかまわない", "tag": "別にかまわない", "exprJa": "別にかまわない", "exprKo": "딱히 상관없다", "jp": "どうぞご<ruby>自由<rt>じゆう</rt></ruby>に <ruby>嫌<rt>きら</rt></ruby>ってくれて<ruby>別<rt>べつ</rt></ruby>にかまわない", "plain": "どうぞご自由に 嫌ってくれて別にかまわない", "pron": "도-조 고지유-니 키랏테쿠레테 베츠니 카마와나이", "ko": "마음껏 미워해도 별로 상관없어", "note": "<strong>別に〜ない</strong> = 딱히 ~않다. <strong>〜てくれて</strong>는 '~해 주고서', 여기선 '미워해 줘도'라는 뉘앙스예요."}, {"id": 5, "audio": "audio/d3_05.mp3", "lv": "N2", "yg": "知るよしもない", "tag": "知るよしもない", "exprJa": "知るよしもない", "exprKo": "알 리가 없다", "jp": "<ruby>誰<rt>だれ</rt></ruby>も ハリボテと <ruby>知<rt>し</rt></ruby>るよしもない <ruby>完璧<rt>かんぺき</rt></ruby>な Lie and lie", "plain": "誰も ハリボテと 知るよしもない 完璧な Lie and lie", "pron": "다레모 하리보테토 시루요시모나이 칸페키나 라이 앤드 라이", "ko": "아무도 속이 빈 가짜인 줄 알 리가 없어, 완벽한 거짓말", "note": "<strong>ハリボテ</strong> = 겉만 번지르르한 가짜. <strong>知るよしもない</strong> = '알 리가 없다'(よし = 방법·수단)."}, {"id": 6, "audio": "audio/d3_06.mp3", "lv": "N3", "yg": "それ以外", "tag": "それ以外", "exprJa": "それ以外", "exprKo": "그것 말고·그 외", "jp": "<ruby>怪<rt>あや</rt></ruby>しい おかしい それ<ruby>以外<rt>いがい</rt></ruby>なにも<ruby>感<rt>かん</rt></ruby>じられない<ruby>私<rt>わたし</rt></ruby>", "plain": "怪しい おかしい それ以外なにも感じられない私", "pron": "아야시이 오카시이 소레이가이 나니모 칸지라레나이 와타시", "ko": "수상해, 이상해, 그것 말고는 아무것도 느껴지지 않는 나", "note": "<strong>それ以外(いがい)</strong> = 그 외, 그것 말고. 感じられない는 感じる의 가능형 부정('느껴지지 않는다')."}, {"id": 7, "audio": "audio/d3_07.mp3", "lv": "N2", "yg": "デマカセ", "tag": "デマカセ", "exprJa": "デマカセ", "exprKo": "헛소리·거짓말", "jp": "<ruby>早<rt>はや</rt></ruby>くデマカセに<ruby>気<rt>き</rt></ruby>づいて <ruby>騙<rt>だま</rt></ruby>してたわけに<ruby>気<rt>き</rt></ruby>づいて", "plain": "早くデマカセに気づいて 騙してたわけに気づいて", "pron": "하야쿠 데마카세니 키즈이테 다마시테타 와케니 키즈이테", "ko": "어서 헛소리인 걸 눈치채고, 속여 온 속내도 알아차려", "note": "<strong>デマカセ</strong> = 터무니없는 거짓말. <strong>気づく</strong> = 눈치채다. 騙してたわけ = '속여 온 속셈/이유'."}, {"id": 8, "audio": "audio/d3_08.mp3", "lv": "N3", "yg": "目を覚ます", "tag": "目を覚ます", "exprJa": "目を覚ます", "exprKo": "눈을 뜨다·정신을 차리다", "jp": "<ruby>目<rt>め</rt></ruby>を<ruby>覚<rt>さ</rt></ruby>まして <ruby>笑<rt>わら</rt></ruby>って one more time", "plain": "目を覚まして 笑って one more time", "pron": "메오 사마시테 와랏테 원 모어 타임", "ko": "눈을 뜨고 웃어, 한 번 더", "note": "<strong>目を覚ます(めをさます)</strong> = 잠에서 깨다, 정신을 차리다. 笑って는 笑う의 て형."}], "quiz": [{"q": "「偏見を前にピュアも正義もあったもんじゃない」の「〜もんじゃない」の意味は?", "opts": ["~할 수 있다", "~할 게 못 된다", "~하고 싶다", "~해도 된다"], "ans": 1, "exp": "〜もんじゃない = 있을 수가 없다, ~할 게 못 된다!"}, {"q": "「わがまま放題」の「〜放題」の意味は?", "opts": ["마음껏 ~하기", "전혀 ~하지 않기", "~한 척하기", "~할 때까지"], "ans": 0, "exp": "名詞·ます형 + 放題 = 마음껏 ~하기 (食べ放題 = 무한리필)."}, {"q": "「別にかまわない」の意味は?", "opts": ["매우 화난다", "꼭 해야 한다", "딱히 상관없다", "절대 안 된다"], "ans": 2, "exp": "別に〜ない = 딱히 ~않다."}, {"q": "「知るよしもない」の意味は?", "opts": ["이미 알고 있다", "알 리가 없다", "알고 싶어 한다", "물어봐야 한다"], "ans": 1, "exp": "知るよしもない = 알 리가 없다, 알 도리가 없다."}]}
 ];
 let currentHigeIdx = HIGE_DAYS.length - 1;
 const higeSelect = document.getElementById("daySelect");
@@ -906,7 +917,7 @@ let ytReady = false;
 var ytLoopOn = true;
 var ytActiveSeg = null;
 let ytLoopTimer = null;
-window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"1": [17.7,24], "2": [23.7,30], "3": [29.7,37], "4": [36.7,43.2], "5": [49.7,56.2], "6": [93.7,102.2], "7": [131.7,142.5], "8": [141.7,148.2]};
+window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"1": [17.7, 24], "2": [24.2, 30], "3": [29.7, 37], "4": [37.2, 42.7], "5": [50.2, 57.2], "6": [93.7, 101.2], "7": [132.2, 138.5], "8": [142.2, 149.7]};
 
 /* === 싱크 미세조정 미니 UI (별도 localStorage 키, 기존 학습 기록 키는 건드리지 않음) === */
 var SYNC_ADJ_KEY = "higedan_sync_adj_v1";
@@ -1165,7 +1176,7 @@ function ytUpdateLoopBtn(){
   if (!lb) return;
   lb.classList.toggle("active", !!ytLoopOn);
   lb.setAttribute("aria-pressed", String(!!ytLoopOn));
-  lb.textContent = ytLoopOn ? "반복ON" : "반복";
+  lb.textContent = "반복";
 }
 function ytSpeedApply(){
   var lbl = document.getElementById("ytSpeedVal");
