@@ -392,6 +392,17 @@
   .yt-head-title { font-size:12px; font-weight:800; color:#F4D498; }
   .yt-fold-btn { border:1px solid rgba(224,184,96,.48); background:#192338; color:#F4ECDB; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer; font-family:inherit; white-space:nowrap; }
   .yt-embed-card.collapsed .yt-ctrl-row { display:none !important; }
+
+  /* 싱크 미세조정 미니 UI (접히는 컨트롤러 영역 안) */
+  .yt-sync-adj { display:flex; flex-wrap:wrap; align-items:center; gap:5px 6px; width:100%; min-width:0; margin-top:2px; padding:6px 7px; border-radius:10px; border:1px dashed rgba(224,184,96,.4); background:#141d2e; box-sizing:border-box; }
+  .yt-sync-adj.off { opacity:.6; }
+  .yt-sync-adj-label { font-size:11px; font-weight:800; color:#F4D498; white-space:nowrap; }
+  .yt-sync-adj-val { font-size:11px; font-weight:800; color:#F4ECDB; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .yt-sync-adj-btns { display:flex; flex-wrap:wrap; gap:4px; flex:1 1 100%; min-width:0; }
+  .yt-sync-adj-btn { flex:0 1 auto; min-height:28px; padding:0 7px; border-radius:8px; border:1px solid rgba(224,184,96,.48); background:#192338; color:#F4ECDB; font-size:11px; font-weight:800; font-family:inherit; cursor:pointer; white-space:nowrap; }
+  .yt-sync-adj-btn:active { transform:scale(.96); }
+  .yt-sync-adj-btn.reset { border-color:rgba(248,113,113,.55); background:rgba(248,113,113,.12); color:#FCA5A5; }
+  .rev-head { margin:10px 2px 8px; font-size:13px; font-weight:800; color:#F4ECDB; }
   /* #14 싱크 문장 강조 + 자동 스크롤 여백 */
   .card { scroll-margin-top: var(--yt-scroll-off, 300px); }
   .card.yt-sync-active { border-color:#f5d061 !important; background:#22314A; box-shadow:0 0 0 2px rgba(245,208,97,.3); }
@@ -474,6 +485,17 @@
       <button class="yt-btn-sm" id="ytFwd2" type="button">2초 ↻</button>
     </div>
     <button class="yt-btn-sm active" id="ytLoopSeg" type="button" style="width:100%;">🔁 선택 문장 구간 반복 ON</button>
+    <div class="yt-sync-adj" id="ytSyncAdj" aria-label="선택 문장 싱크 미세조정">
+      <span class="yt-sync-adj-label">싱크 미세조정</span>
+      <span class="yt-sync-adj-val" id="ytSyncAdjVal">—</span>
+      <div class="yt-sync-adj-btns">
+        <button class="yt-sync-adj-btn" type="button" data-syncadj="start-">시작 -0.5</button>
+        <button class="yt-sync-adj-btn" type="button" data-syncadj="start+">시작 +0.5</button>
+        <button class="yt-sync-adj-btn" type="button" data-syncadj="end-">끝 -0.5</button>
+        <button class="yt-sync-adj-btn" type="button" data-syncadj="end+">끝 +0.5</button>
+        <button class="yt-sync-adj-btn reset" type="button" data-syncadj="reset">초기화</button>
+      </div>
+    </div>
   </div>
 </div>
 <div id="panelStudy">
@@ -497,6 +519,7 @@
   </div>
 
   <div id="panelReview" class="hidden">
+    <div class="rev-head" id="reviewHead">☆ 복습장 · 0문장</div>
     <div id="reviewList"></div>
   </div>
 
@@ -655,6 +678,8 @@ function cardHTML(l, forReview) {
 function renderCards() {
   document.getElementById('cardList').innerHTML = LINES.map(l => cardHTML(l, false)).join('');
   const rev = LINES.filter(l => bmSet.has(l.id));
+  const _rh = document.getElementById('reviewHead');
+  if (_rh) _rh.textContent = '☆ 복습장 · ' + rev.length + '문장';
   document.getElementById('reviewList').innerHTML = rev.length
     ? rev.map(l => cardHTML(l, true)).join('')
     : '<div class="empty">아직 복습장에 담은 문장이 없어요.<br><b>☆ 복습</b>을 눌러 모아 보세요!</div>';
@@ -752,7 +777,7 @@ const HIGE_DAYS = [
     sub: "노래 하루 · 공식 인터뷰/토크 하루! 번갈아 배우는 초급~중급 8문장<br>DAY 1 곡: <b>Pretender</b> · Official髭男dism",
     videoId: "TQ8WlA2GXbk",
     kDone: "hige_d1_done", kBm: "hige_d1_bm", kQuiz: "hige_d1_quiz",
-    segs: {1:[32,42],2:[42,52],3:[52,62],4:[62,74],5:[74,88],6:[88,104],7:[104,120],8:[120,140]},
+    segs: {1:[30.7,39.2],2:[40.7,48.2],3:[48.7,57.2],4:[67.7,74.2],5:[93.7,100.2],6:[115.7,119.2],7:[119.7,127],8:[126.7,137.2]},
     lines: HIGE_D1_LINES,
     quiz: HIGE_D1_QUIZ
   },
@@ -765,7 +790,7 @@ const HIGE_DAYS = [
     sub: "노래 하루 · 공식 인터뷰/토크 하루! 번갈아 배우는 초급~중급 8문장<br>DAY 2 토크: <b>Official髭男dism - Interview</b> (YouTube Music Foundry)",
     videoId: "nntNy67diYQ",
     kDone: "hige_d2_done", kBm: "hige_d2_bm", kQuiz: "hige_d2_quiz",
-    segs: {1:[1.8,6.4],2:[10.4,12.9],3:[41.5,45.4],4:[50.1,54.3],5:[55.7,59.7],6:[114.7,117.8],7:[126.3,130.6],8:[236.4,247.3]},
+    segs: {1:[0.7,7.2],2:[9.7,14.2],3:[40.7,46.2],4:[49.7,55],5:[54.7,60.2],6:[73.7,78.2],7:[84.7,90.2],8:[155.7,167.2]},
     lines: [
       { id: 1, audio: 'audio/d2_01.mp3', lv: 'N3', yg: 'と略して', tag: '〜と略して', exprJa: '〜と略して', exprKo: '~라고 줄여서', jp: 'ヒゲダンと<ruby>略<rt>りゃく</rt></ruby>して<ruby>呼<rt>よ</rt></ruby>んでもらってるんですけど。', plain: 'ヒゲダンと略して呼んでもらってるんですけど。', pron: '히게단토 랴쿠시테 욘데 모랏테룬데스케도.', ko: '히게단이라고 줄여서 불러 주시는데요.', note: '略す(りゃくす) = 줄이다, 약칭하다. 「〜てもらう」는 팬들에게 고마움을 담아 "~해 주시다"라고 표현한 거예요.' },
       { id: 2, audio: 'audio/d2_02.mp3', lv: 'N3', yg: 'たのは', tag: '〜たのは', exprJa: '〜たのは', exprKo: '~한 것은', jp: 'バンド<ruby>名<rt>めい</rt></ruby>をつけたのは、この<ruby>楢﨑<rt>ならざき</rt></ruby><ruby>誠<rt>まこと</rt></ruby>くんです。', plain: 'バンド名をつけたのは、この楢﨑誠くんです。', pron: '반도메-오 츠케타노와, 코노 나라자키 마코토쿤데스.', ko: '밴드 이름을 지은 건 여기 있는 나라자키 마코토 군입니다.', note: '名前をつける = 이름을 짓다. 「〜たのは … です」는 강조 구문으로 "~한 사람은 바로 …입니다!"' },
@@ -783,7 +808,7 @@ const HIGE_DAYS = [
       { q: '"なっていきたいです"의 뉘앙스는?', opts: ['이미 끝났다', '앞으로 ~해 가고 싶다', '~하면 안 된다'], ans: 1, exp: '〜ていきたい = 앞으로 꾸준히 ~해 나가고 싶다!' }
     ]
   },
-  {"key": "d3", "kind": "원곡 가사", "metaPill": "원곡 가사 1:1 · 8문장", "label": "DAY 03 · 노래 (ノーダウト)", "badge": "♪ DAY 03 · SONG 편", "sub": "노래 하루 · 공식 인터뷰/토크 하루! 번갈아 배우는 초급~중급 8문장<br>DAY 3 곡: <b>ノーダウト</b> · Official髭男dism (フジテレビ月9ドラマ『コンフィデンスマンJP』주제가)", "videoId": "EHw005ZqCXk", "kDone": "hige_d3_done", "kBm": "hige_d3_bm", "kQuiz": "hige_d3_quiz", "segs": {"1": [18, 23.5], "2": [24, 29.5], "3": [30, 36.5], "4": [37, 42.5], "5": [43, 49.5], "6": [94, 101.5], "7": [132, 142.5], "8": [142, 147.5]}, "lines": [{"id": 1, "audio": "audio/d3_01.mp3", "lv": "N3", "yg": "噂話", "tag": "噂話", "exprJa": "噂話", "exprKo": "소문·뜬소문", "jp": "まるで<ruby>魔法<rt>まほう</rt></ruby>のように<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>まってく<ruby>噂話<rt>うわさばなし</rt></ruby>", "plain": "まるで魔法のように簡単に広まってく噂話", "pron": "마루데 마호-노 요-니 칸탄니 히로맛테쿠 우와사바나시", "ko": "마치 마법처럼 쉽게 퍼져 나가는 소문", "note": "<strong>噂話(うわさばなし)</strong> = 소문, 뜬소문. 広まってく는 広まっていく의 줄임('퍼져 간다')."}, {"id": 2, "audio": "audio/d3_02.mp3", "lv": "N2", "yg": "もんじゃない", "tag": "〜もんじゃない", "exprJa": "〜もんじゃない", "exprKo": "~한 게 아니다", "jp": "<ruby>偏見<rt>へんけん</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>にピュアも<ruby>正義<rt>せいぎ</rt></ruby>もあったもんじゃない", "plain": "偏見を前にピュアも正義もあったもんじゃない", "pron": "헨켄오 마에니 퓨어모 세이기모 앗타몬쟈나이", "ko": "편견 앞에서는 순수도 정의도 있을 수가 없어", "note": "<strong>〜もんじゃない</strong>는 〜ものじゃない의 구어형으로 '~할 게 못 된다, ~일 수 없다'는 강한 부정이에요."}, {"id": 3, "audio": "audio/d3_03.mp3", "lv": "N3", "yg": "放題", "tag": "〜放題", "exprJa": "〜放題", "exprKo": "마음껏 ~하기", "jp": "<ruby>仕方<rt>しかた</rt></ruby>ない どうしようもない そう<ruby>言<rt>い</rt></ruby>ってわがまま<ruby>放題<rt>ほうだい</rt></ruby><ruby>大人<rt>おとな</rt></ruby>たち", "plain": "仕方ない どうしようもない そう言ってわがまま放題大人たち", "pron": "시카타나이 도-시요-모나이 소- 잇테 와가마마 호-다이 오토나타치", "ko": "어쩔 수 없다, 어떻게 할 수도 없다고 말하며 제멋대로인 어른들", "note": "<strong>わがまま放題</strong> = 제멋대로 하기. 名詞·ます형 + 放題 = '마음껏 ~하기'(食べ放題 = 무한리필)."}, {"id": 4, "audio": "audio/d3_04.mp3", "lv": "N3", "yg": "別にかまわない", "tag": "別にかまわない", "exprJa": "別にかまわない", "exprKo": "딱히 상관없다", "jp": "どうぞご<ruby>自由<rt>じゆう</rt></ruby>に <ruby>嫌<rt>きら</rt></ruby>ってくれて<ruby>別<rt>べつ</rt></ruby>にかまわない", "plain": "どうぞご自由に 嫌ってくれて別にかまわない", "pron": "도-조 고지유-니 키랏테쿠레테 베츠니 카마와나이", "ko": "마음껏 미워해도 별로 상관없어", "note": "<strong>別に〜ない</strong> = 딱히 ~않다. <strong>〜てくれて</strong>는 '~해 주고서', 여기선 '미워해 줘도'라는 뉘앙스예요."}, {"id": 5, "audio": "audio/d3_05.mp3", "lv": "N2", "yg": "知るよしもない", "tag": "知るよしもない", "exprJa": "知るよしもない", "exprKo": "알 리가 없다", "jp": "<ruby>誰<rt>だれ</rt></ruby>も ハリボテと <ruby>知<rt>し</rt></ruby>るよしもない <ruby>完璧<rt>かんぺき</rt></ruby>な Lie and lie", "plain": "誰も ハリボテと 知るよしもない 完璧な Lie and lie", "pron": "다레모 하리보테토 시루요시모나이 칸페키나 라이 앤드 라이", "ko": "아무도 속이 빈 가짜인 줄 알 리가 없어, 완벽한 거짓말", "note": "<strong>ハリボテ</strong> = 겉만 번지르르한 가짜. <strong>知るよしもない</strong> = '알 리가 없다'(よし = 방법·수단)."}, {"id": 6, "audio": "audio/d3_06.mp3", "lv": "N3", "yg": "それ以外", "tag": "それ以外", "exprJa": "それ以外", "exprKo": "그것 말고·그 외", "jp": "<ruby>怪<rt>あや</rt></ruby>しい おかしい それ<ruby>以外<rt>いがい</rt></ruby>なにも<ruby>感<rt>かん</rt></ruby>じられない<ruby>私<rt>わたし</rt></ruby>", "plain": "怪しい おかしい それ以外なにも感じられない私", "pron": "아야시이 오카시이 소레이가이 나니모 칸지라레나이 와타시", "ko": "수상해, 이상해, 그것 말고는 아무것도 느껴지지 않는 나", "note": "<strong>それ以外(いがい)</strong> = 그 외, 그것 말고. 感じられない는 感じる의 가능형 부정('느껴지지 않는다')."}, {"id": 7, "audio": "audio/d3_07.mp3", "lv": "N2", "yg": "デマカセ", "tag": "デマカセ", "exprJa": "デマカセ", "exprKo": "헛소리·거짓말", "jp": "<ruby>早<rt>はや</rt></ruby>くデマカセに<ruby>気<rt>き</rt></ruby>づいて <ruby>騙<rt>だま</rt></ruby>してたわけに<ruby>気<rt>き</rt></ruby>づいて", "plain": "早くデマカセに気づいて 騙してたわけに気づいて", "pron": "하야쿠 데마카세니 키즈이테 다마시테타 와케니 키즈이테", "ko": "어서 헛소리인 걸 눈치채고, 속여 온 속내도 알아차려", "note": "<strong>デマカセ</strong> = 터무니없는 거짓말. <strong>気づく</strong> = 눈치채다. 騙してたわけ = '속여 온 속셈/이유'."}, {"id": 8, "audio": "audio/d3_08.mp3", "lv": "N3", "yg": "目を覚ます", "tag": "目を覚ます", "exprJa": "目を覚ます", "exprKo": "눈을 뜨다·정신을 차리다", "jp": "<ruby>目<rt>め</rt></ruby>を<ruby>覚<rt>さ</rt></ruby>まして <ruby>笑<rt>わら</rt></ruby>って one more time", "plain": "目を覚まして 笑って one more time", "pron": "메오 사마시테 와랏테 원 모어 타임", "ko": "눈을 뜨고 웃어, 한 번 더", "note": "<strong>目を覚ます(めをさます)</strong> = 잠에서 깨다, 정신을 차리다. 笑って는 笑う의 て형."}], "quiz": [{"q": "「偏見を前にピュアも正義もあったもんじゃない」の「〜もんじゃない」の意味は?", "opts": ["~할 수 있다", "~할 게 못 된다", "~하고 싶다", "~해도 된다"], "ans": 1, "exp": "〜もんじゃない = 있을 수가 없다, ~할 게 못 된다!"}, {"q": "「わがまま放題」の「〜放題」の意味は?", "opts": ["마음껏 ~하기", "전혀 ~하지 않기", "~한 척하기", "~할 때까지"], "ans": 0, "exp": "名詞·ます형 + 放題 = 마음껏 ~하기 (食べ放題 = 무한리필)."}, {"q": "「別にかまわない」の意味は?", "opts": ["매우 화난다", "꼭 해야 한다", "딱히 상관없다", "절대 안 된다"], "ans": 2, "exp": "別に〜ない = 딱히 ~않다."}, {"q": "「知るよしもない」の意味は?", "opts": ["이미 알고 있다", "알 리가 없다", "알고 싶어 한다", "물어봐야 한다"], "ans": 1, "exp": "知るよしもない = 알 리가 없다, 알 도리가 없다."}]}
+  {"key": "d3", "kind": "원곡 가사", "metaPill": "원곡 가사 1:1 · 8문장", "label": "DAY 03 · 노래 (ノーダウト)", "badge": "♪ DAY 03 · SONG 편", "sub": "노래 하루 · 공식 인터뷰/토크 하루! 번갈아 배우는 초급~중급 8문장<br>DAY 3 곡: <b>ノーダウト</b> · Official髭男dism (フジテレビ月9ドラマ『コンフィデンスマンJP』주제가)", "videoId": "EHw005ZqCXk", "kDone": "hige_d3_done", "kBm": "hige_d3_bm", "kQuiz": "hige_d3_quiz", "segs": {"1": [17.7,24], "2": [23.7,30], "3": [29.7,37], "4": [36.7,43.2], "5": [49.7,56.2], "6": [93.7,102.2], "7": [131.7,142.5], "8": [141.7,148.2]}, "lines": [{"id": 1, "audio": "audio/d3_01.mp3", "lv": "N3", "yg": "噂話", "tag": "噂話", "exprJa": "噂話", "exprKo": "소문·뜬소문", "jp": "まるで<ruby>魔法<rt>まほう</rt></ruby>のように<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>まってく<ruby>噂話<rt>うわさばなし</rt></ruby>", "plain": "まるで魔法のように簡単に広まってく噂話", "pron": "마루데 마호-노 요-니 칸탄니 히로맛테쿠 우와사바나시", "ko": "마치 마법처럼 쉽게 퍼져 나가는 소문", "note": "<strong>噂話(うわさばなし)</strong> = 소문, 뜬소문. 広まってく는 広まっていく의 줄임('퍼져 간다')."}, {"id": 2, "audio": "audio/d3_02.mp3", "lv": "N2", "yg": "もんじゃない", "tag": "〜もんじゃない", "exprJa": "〜もんじゃない", "exprKo": "~한 게 아니다", "jp": "<ruby>偏見<rt>へんけん</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>にピュアも<ruby>正義<rt>せいぎ</rt></ruby>もあったもんじゃない", "plain": "偏見を前にピュアも正義もあったもんじゃない", "pron": "헨켄오 마에니 퓨어모 세이기모 앗타몬쟈나이", "ko": "편견 앞에서는 순수도 정의도 있을 수가 없어", "note": "<strong>〜もんじゃない</strong>는 〜ものじゃない의 구어형으로 '~할 게 못 된다, ~일 수 없다'는 강한 부정이에요."}, {"id": 3, "audio": "audio/d3_03.mp3", "lv": "N3", "yg": "放題", "tag": "〜放題", "exprJa": "〜放題", "exprKo": "마음껏 ~하기", "jp": "<ruby>仕方<rt>しかた</rt></ruby>ない どうしようもない そう<ruby>言<rt>い</rt></ruby>ってわがまま<ruby>放題<rt>ほうだい</rt></ruby><ruby>大人<rt>おとな</rt></ruby>たち", "plain": "仕方ない どうしようもない そう言ってわがまま放題大人たち", "pron": "시카타나이 도-시요-모나이 소- 잇테 와가마마 호-다이 오토나타치", "ko": "어쩔 수 없다, 어떻게 할 수도 없다고 말하며 제멋대로인 어른들", "note": "<strong>わがまま放題</strong> = 제멋대로 하기. 名詞·ます형 + 放題 = '마음껏 ~하기'(食べ放題 = 무한리필)."}, {"id": 4, "audio": "audio/d3_04.mp3", "lv": "N3", "yg": "別にかまわない", "tag": "別にかまわない", "exprJa": "別にかまわない", "exprKo": "딱히 상관없다", "jp": "どうぞご<ruby>自由<rt>じゆう</rt></ruby>に <ruby>嫌<rt>きら</rt></ruby>ってくれて<ruby>別<rt>べつ</rt></ruby>にかまわない", "plain": "どうぞご自由に 嫌ってくれて別にかまわない", "pron": "도-조 고지유-니 키랏테쿠레테 베츠니 카마와나이", "ko": "마음껏 미워해도 별로 상관없어", "note": "<strong>別に〜ない</strong> = 딱히 ~않다. <strong>〜てくれて</strong>는 '~해 주고서', 여기선 '미워해 줘도'라는 뉘앙스예요."}, {"id": 5, "audio": "audio/d3_05.mp3", "lv": "N2", "yg": "知るよしもない", "tag": "知るよしもない", "exprJa": "知るよしもない", "exprKo": "알 리가 없다", "jp": "<ruby>誰<rt>だれ</rt></ruby>も ハリボテと <ruby>知<rt>し</rt></ruby>るよしもない <ruby>完璧<rt>かんぺき</rt></ruby>な Lie and lie", "plain": "誰も ハリボテと 知るよしもない 完璧な Lie and lie", "pron": "다레모 하리보테토 시루요시모나이 칸페키나 라이 앤드 라이", "ko": "아무도 속이 빈 가짜인 줄 알 리가 없어, 완벽한 거짓말", "note": "<strong>ハリボテ</strong> = 겉만 번지르르한 가짜. <strong>知るよしもない</strong> = '알 리가 없다'(よし = 방법·수단)."}, {"id": 6, "audio": "audio/d3_06.mp3", "lv": "N3", "yg": "それ以外", "tag": "それ以外", "exprJa": "それ以外", "exprKo": "그것 말고·그 외", "jp": "<ruby>怪<rt>あや</rt></ruby>しい おかしい それ<ruby>以外<rt>いがい</rt></ruby>なにも<ruby>感<rt>かん</rt></ruby>じられない<ruby>私<rt>わたし</rt></ruby>", "plain": "怪しい おかしい それ以外なにも感じられない私", "pron": "아야시이 오카시이 소레이가이 나니모 칸지라레나이 와타시", "ko": "수상해, 이상해, 그것 말고는 아무것도 느껴지지 않는 나", "note": "<strong>それ以外(いがい)</strong> = 그 외, 그것 말고. 感じられない는 感じる의 가능형 부정('느껴지지 않는다')."}, {"id": 7, "audio": "audio/d3_07.mp3", "lv": "N2", "yg": "デマカセ", "tag": "デマカセ", "exprJa": "デマカセ", "exprKo": "헛소리·거짓말", "jp": "<ruby>早<rt>はや</rt></ruby>くデマカセに<ruby>気<rt>き</rt></ruby>づいて <ruby>騙<rt>だま</rt></ruby>してたわけに<ruby>気<rt>き</rt></ruby>づいて", "plain": "早くデマカセに気づいて 騙してたわけに気づいて", "pron": "하야쿠 데마카세니 키즈이테 다마시테타 와케니 키즈이테", "ko": "어서 헛소리인 걸 눈치채고, 속여 온 속내도 알아차려", "note": "<strong>デマカセ</strong> = 터무니없는 거짓말. <strong>気づく</strong> = 눈치채다. 騙してたわけ = '속여 온 속셈/이유'."}, {"id": 8, "audio": "audio/d3_08.mp3", "lv": "N3", "yg": "目を覚ます", "tag": "目を覚ます", "exprJa": "目を覚ます", "exprKo": "눈을 뜨다·정신을 차리다", "jp": "<ruby>目<rt>め</rt></ruby>を<ruby>覚<rt>さ</rt></ruby>まして <ruby>笑<rt>わら</rt></ruby>って one more time", "plain": "目を覚まして 笑って one more time", "pron": "메오 사마시테 와랏테 원 모어 타임", "ko": "눈을 뜨고 웃어, 한 번 더", "note": "<strong>目を覚ます(めをさます)</strong> = 잠에서 깨다, 정신을 차리다. 笑って는 笑う의 て형."}], "quiz": [{"q": "「偏見を前にピュアも正義もあったもんじゃない」の「〜もんじゃない」の意味は?", "opts": ["~할 수 있다", "~할 게 못 된다", "~하고 싶다", "~해도 된다"], "ans": 1, "exp": "〜もんじゃない = 있을 수가 없다, ~할 게 못 된다!"}, {"q": "「わがまま放題」の「〜放題」の意味は?", "opts": ["마음껏 ~하기", "전혀 ~하지 않기", "~한 척하기", "~할 때까지"], "ans": 0, "exp": "名詞·ます형 + 放題 = 마음껏 ~하기 (食べ放題 = 무한리필)."}, {"q": "「別にかまわない」の意味は?", "opts": ["매우 화난다", "꼭 해야 한다", "딱히 상관없다", "절대 안 된다"], "ans": 2, "exp": "別に〜ない = 딱히 ~않다."}, {"q": "「知るよしもない」の意味は?", "opts": ["이미 알고 있다", "알 리가 없다", "알고 싶어 한다", "물어봐야 한다"], "ans": 1, "exp": "知るよしもない = 알 리가 없다, 알 도리가 없다."}]}
 ];
 let currentHigeIdx = HIGE_DAYS.length - 1;
 const higeSelect = document.getElementById("daySelect");
@@ -825,9 +850,14 @@ function applyHigeDay(idx) {
   }
   higePrev.disabled = currentHigeIdx <= 0;
   higeNext.disabled = currentHigeIdx >= HIGE_DAYS.length - 1;
-  if (typeof YT_SEGS === "object") { for (const k in d.segs) YT_SEGS[k] = d.segs[k]; }
+  if (typeof YT_SEGS === "object") {
+    if (typeof syncAdjMergeDay === "function") syncAdjMergeDay(d);
+    else for (const k in d.segs) YT_SEGS[k] = d.segs[k];
+  }
   const firstId = d.lines && d.lines[0] ? d.lines[0].id : null;
+  window.ytActiveKey = firstId || null;
   ytActiveSeg = (firstId && typeof YT_SEGS === "object" && YT_SEGS[firstId]) ? YT_SEGS[firstId] : null;
+  if (typeof syncAdjRender === "function") syncAdjRender();
   const lb = document.getElementById("ytLoopSeg");
   if (lb) {
     lb.textContent = (typeof ytLoopOn !== "undefined" && ytLoopOn && ytActiveSeg)
@@ -851,7 +881,92 @@ let ytReady = false;
 var ytLoopOn = true;
 var ytActiveSeg = null;
 let ytLoopTimer = null;
-window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"1": [18,23.5],"2": [24,29.5],"3": [30,36.5],"4": [37,42.5],"5": [43,49.5],"6": [94,101.5],"7": [132,142.5],"8": [142,147.5]};
+window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"1": [17.7,24], "2": [23.7,30], "3": [29.7,37], "4": [36.7,43.2], "5": [49.7,56.2], "6": [93.7,102.2], "7": [131.7,142.5], "8": [141.7,148.2]};
+
+/* === 싱크 미세조정 미니 UI (별도 localStorage 키, 기존 학습 기록 키는 건드리지 않음) === */
+var SYNC_ADJ_KEY = "higedan_sync_adj_v1";
+var ytActiveKey = null;
+var syncAdj = (function(){ try { var o = JSON.parse(localStorage.getItem(SYNC_ADJ_KEY) || "{}"); return (o && typeof o === "object" && !Array.isArray(o)) ? o : {}; } catch(e){ return {}; } })();
+(function(){ for (var ep in syncAdj) { var m = syncAdj[ep]; if (!m || typeof m !== "object") { delete syncAdj[ep]; continue; } for (var k in m) { var v = m[k]; if (!Array.isArray(v) || v.length !== 2 || !isFinite(v[0]) || !isFinite(v[1]) || v[0] < 0 || !(v[1] > v[0])) delete m[k]; } if (!Object.keys(m).length) delete syncAdj[ep]; } })();
+function syncAdjCurDay(){ try { return (typeof HIGE_DAYS !== "undefined") ? HIGE_DAYS[currentHigeIdx] : null; } catch(e) { return null; } }
+function syncAdjFor(epKey){ var m = syncAdj[epKey]; return (m && typeof m === "object") ? m : null; }
+function syncAdjSave(){
+  try {
+    var has = false; for (var ep in syncAdj) { if (syncAdj[ep] && Object.keys(syncAdj[ep]).length) { has = true; break; } }
+    if (!has) localStorage.removeItem(SYNC_ADJ_KEY); else localStorage.setItem(SYNC_ADJ_KEY, JSON.stringify(syncAdj));
+  } catch(e){}
+}
+function syncAdjMergeDay(d){
+  if (!d || typeof YT_SEGS !== "object" || !d.segs) return;
+  var epAdj = syncAdjFor(d.key) || {};
+  for (var k in d.segs) YT_SEGS[k] = Array.isArray(epAdj[k]) ? epAdj[k].slice() : (Array.isArray(d.segs[k]) ? d.segs[k].slice() : d.segs[k]);
+}
+function syncAdjRender(){
+  var box = document.getElementById("ytSyncAdj");
+  var val = document.getElementById("ytSyncAdjVal");
+  if (!box || !val) return;
+  var d = syncAdjCurDay();
+  var id = (typeof ytActiveKey !== "undefined" && ytActiveKey !== null) ? ytActiveKey : null;
+  var base = (d && d.segs && id !== null) ? d.segs[id] : null;
+  if (!base) { box.classList.add("off"); val.textContent = "문장 선택 후 조정"; return; }
+  var epAdj = syncAdjFor(d.key);
+  var adjOk = !!(epAdj && Array.isArray(epAdj[id]));
+  var cur = adjOk ? epAdj[id] : (YT_SEGS[id] || base);
+  box.classList.remove("off");
+  val.textContent = "[" + Number(cur[0]).toFixed(1) + "s, " + Number(cur[1]).toFixed(1) + "s]" + (adjOk ? " 조정됨" : "");
+}
+function syncAdjSetSeg(epKey, id, arr){
+  var d = syncAdjCurDay();
+  if (d && d.key === epKey && typeof YT_SEGS === "object" && YT_SEGS) YT_SEGS[id] = arr;
+  if (typeof ytActiveKey !== "undefined" && ytActiveKey !== null && String(ytActiveKey) === String(id)) {
+    ytActiveSeg = arr;
+    var lb = document.getElementById("ytLoopSeg");
+    if (lb && typeof ytLoopOn !== "undefined") lb.textContent = ytLoopOn ? ("🔁 선택 문장 구간 반복 ON (" + arr[0] + "s~" + arr[1] + "s)") : "🔁 선택 문장 구간 반복 OFF";
+  }
+  syncAdjRender();
+}
+function syncAdjApply(action){
+  var d = syncAdjCurDay();
+  var id = (typeof ytActiveKey !== "undefined" && ytActiveKey !== null) ? ytActiveKey : null;
+  if (!d || !d.segs || id === null) return;
+  var base = d.segs[id];
+  if (!base) return;
+  var epAdj = syncAdj[d.key] || {};
+  var cur = (Array.isArray(epAdj[id]) ? epAdj[id] : (YT_SEGS[id] || base)).slice();
+  if (action === "reset") {
+    if (syncAdj[d.key]) { delete syncAdj[d.key][String(id)]; if (!Object.keys(syncAdj[d.key]).length) delete syncAdj[d.key]; }
+    syncAdjSave();
+    syncAdjSetSeg(d.key, id, base.slice());
+    return;
+  }
+  var dur = (typeof ytPlayer !== "undefined" && ytPlayer && ytPlayer.getDuration) ? (Number(ytPlayer.getDuration()) || 9999) : 9999;
+  var s = Number(cur[0]), e = Number(cur[1]);
+  if (action === "start-") s = Math.max(0, s - 0.5);
+  else if (action === "start+") s = Math.min(e - 0.3, s + 0.5);
+  else if (action === "end-") e = Math.max(s + 0.3, e - 0.5);
+  else if (action === "end+") e = Math.min(dur, e + 0.5);
+  s = Math.round(s * 10) / 10; e = Math.round(e * 10) / 10;
+  if (!(e > s)) return;
+  if (s === base[0] && e === base[1]) {
+    if (syncAdj[d.key]) { delete syncAdj[d.key][String(id)]; if (!Object.keys(syncAdj[d.key]).length) delete syncAdj[d.key]; }
+  } else {
+    if (!syncAdj[d.key]) syncAdj[d.key] = {};
+    syncAdj[d.key][String(id)] = [s, e];
+  }
+  syncAdjSave();
+  syncAdjSetSeg(d.key, id, [s, e]);
+}
+function syncAdjInit(){
+  var d = syncAdjCurDay();
+  if (!d) return;
+  syncAdjMergeDay(d);
+  ytActiveKey = (d.lines && d.lines[0]) ? d.lines[0].id : null;
+  syncAdjRender();
+}
+document.querySelectorAll("[data-syncadj]").forEach(function(btn){
+  btn.addEventListener("click", function(){ syncAdjApply(btn.dataset.syncadj); });
+});
+
 
 function stopCardAudio() {
   try { if (typeof audio !== 'undefined' && audio) audio.pause(); if (typeof seqQueue !== 'undefined') seqQueue = []; } catch (e) {}
@@ -947,6 +1062,8 @@ function syncYtToKey(key) {
   const seg = YT_SEGS[key];
   if (!seg) return;
   ytActiveSeg = seg;
+  ytActiveKey = key;
+  if (typeof syncAdjRender === "function") syncAdjRender();
   const lb = document.getElementById("ytLoopSeg");
   if (lb) lb.textContent = ytLoopOn ? `🔁 선택 문장 구간 반복 ON (${seg[0]}s~${seg[1]}s)` : "🔁 선택 문장 구간 반복 OFF";
   if (!ytReady || !ytPlayer) return;
@@ -1009,6 +1126,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     ? (ytActiveSeg ? `🔁 선택 문장 구간 반복 ON (${ytActiveSeg[0]}s~${ytActiveSeg[1]}s)` : "🔁 선택 문장 구간 반복 ON")
     : "🔁 선택 문장 구간 반복 OFF";
 });
+syncAdjInit();
 </script>
 <div class="lec-modal" id="lecModal" role="dialog" aria-modal="true" aria-label="DAY 3 원포인트 미니 강의">
   <div class="lec-sheet" id="lecSheet">
