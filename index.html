@@ -334,12 +334,24 @@
 .lec-card.active { border-color: #fde047; background: #1d332d; }
 .lec-badge { display: inline-block; font-size: 11px; font-weight: 800; color: #0e1715; background: #5eead4; padding: 2px 8px; border-radius: 999px; }
 .lec-card.active .lec-badge { background: #fde047; }
-.lec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.lec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 8px; }
+.lec-btns { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; margin-left: auto; }
 .lec-jump {
   border: 1px solid #2d4c44; background: transparent; color: #9eb4ac;
-  border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+  border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
 }
 .lec-card.active .lec-jump { border-color: #fde047; color: #fde047; }
+.lec-expr {
+  border: 1px solid #3c665b; background: rgba(94,234,212,0.10); color: #5eead4;
+  border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.lec-expr.playing { background: #5eead4; border-color: #5eead4; color: #0b1916; }
+.lec-expr:active { transform: scale(.96); }
+@media (max-width: 380px) {
+  .lec-head { gap: 5px 6px; }
+  .lec-btns { gap: 5px; }
+  .lec-expr, .lec-jump { padding: 3px 7px; font-size: 10px; }
+}
 .lec-jp { font-size: 20px; font-weight: 800; line-height: 1.7; margin: 2px 0 4px; color: #f5f2e8; }
 .lec-hl { position: relative; display: inline-block; padding: 0 3px; border-radius: 5px; transition: background .45s, color .45s; }
 .lec-mark { position: absolute; left: -2px; right: -2px; bottom: -5px; width: calc(100% + 4px); height: 11px; pointer-events: none; overflow: visible; }
@@ -771,7 +783,7 @@ const HIGE_DAYS = [
       { q: '"なっていきたいです"의 뉘앙스는?', opts: ['이미 끝났다', '앞으로 ~해 가고 싶다', '~하면 안 된다'], ans: 1, exp: '〜ていきたい = 앞으로 꾸준히 ~해 나가고 싶다!' }
     ]
   },
-  {"key": "d3", "kind": "원곡 가사", "metaPill": "원곡 가사 1:1 · 8문장", "label": "DAY 03 · 노래 (ノーダウト)", "badge": "♪ DAY 03 · SONG 편", "sub": "노래 하루 · 공식 인터뷰/토크 하루! 번갈아 배우는 초급~중급 8문장<br>DAY 3 곡: <b>ノーダウト</b> · Official髭男dism (フジテレビ月9ドラマ『コンフィデンスマンJP』주제가)", "videoId": "EHw005ZqCXk", "kDone": "hige_d3_done", "kBm": "hige_d3_bm", "kQuiz": "hige_d3_quiz", "segs": {"1": [17, 22], "2": [24, 29], "3": [29, 35], "4": [36, 42], "5": [43, 50], "6": [134, 141], "7": [212, 221], "8": [222, 227]}, "lines": [{"id": 1, "audio": "audio/d3_01.mp3", "lv": "N3", "yg": "噂話", "tag": "噂話", "exprJa": "噂話", "exprKo": "소문·뜬소문", "jp": "まるで<ruby>魔法<rt>まほう</rt></ruby>のように<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>まってく<ruby>噂話<rt>うわさばなし</rt></ruby>", "plain": "まるで魔法のように簡単に広まってく噂話", "pron": "마루데 마호-노 요-니 칸탄니 히로맛테쿠 우와사바나시", "ko": "마치 마법처럼 쉽게 퍼져 나가는 소문", "note": "<strong>噂話(うわさばなし)</strong> = 소문, 뜬소문. 広まってく는 広まっていく의 줄임('퍼져 간다')."}, {"id": 2, "audio": "audio/d3_02.mp3", "lv": "N2", "yg": "もんじゃない", "tag": "〜もんじゃない", "exprJa": "〜もんじゃない", "exprKo": "~한 게 아니다", "jp": "<ruby>偏見<rt>へんけん</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>にピュアも<ruby>正義<rt>せいぎ</rt></ruby>もあったもんじゃない", "plain": "偏見を前にピュアも正義もあったもんじゃない", "pron": "헨켄오 마에니 퓨어모 세이기모 앗타몬쟈나이", "ko": "편견 앞에서는 순수도 정의도 있을 수가 없어", "note": "<strong>〜もんじゃない</strong>는 〜ものじゃない의 구어형으로 '~할 게 못 된다, ~일 수 없다'는 강한 부정이에요."}, {"id": 3, "audio": "audio/d3_03.mp3", "lv": "N3", "yg": "放題", "tag": "〜放題", "exprJa": "〜放題", "exprKo": "마음껏 ~하기", "jp": "<ruby>仕方<rt>しかた</rt></ruby>ない どうしようもない そう<ruby>言<rt>い</rt></ruby>ってわがまま<ruby>放題<rt>ほうだい</rt></ruby><ruby>大人<rt>おとな</rt></ruby>たち", "plain": "仕方ない どうしようもない そう言ってわがまま放題大人たち", "pron": "시카타나이 도-시요-모나이 소- 잇테 와가마마 호-다이 오토나타치", "ko": "어쩔 수 없다, 어떻게 할 수도 없다고 말하며 제멋대로인 어른들", "note": "<strong>わがまま放題</strong> = 제멋대로 하기. 名詞·ます형 + 放題 = '마음껏 ~하기'(食べ放題 = 무한리필)."}, {"id": 4, "audio": "audio/d3_04.mp3", "lv": "N3", "yg": "別にかまわない", "tag": "別にかまわない", "exprJa": "別にかまわない", "exprKo": "딱히 상관없다", "jp": "どうぞご<ruby>自由<rt>じゆう</rt></ruby>に <ruby>嫌<rt>きら</rt></ruby>ってくれて<ruby>別<rt>べつ</rt></ruby>にかまわない", "plain": "どうぞご自由に 嫌ってくれて別にかまわない", "pron": "도-조 고지유-니 키랏테쿠레테 베츠니 카마와나이", "ko": "마음껏 미워해도 별로 상관없어", "note": "<strong>別に〜ない</strong> = 딱히 ~않다. <strong>〜てくれて</strong>는 '~해 주고서', 여기선 '미워해 줘도'라는 뉘앙스예요."}, {"id": 5, "audio": "audio/d3_05.mp3", "lv": "N2", "yg": "知るよしもない", "tag": "知るよしもない", "exprJa": "知るよしもない", "exprKo": "알 리가 없다", "jp": "<ruby>誰<rt>だれ</rt></ruby>も ハリボテと <ruby>知<rt>し</rt></ruby>るよしもない <ruby>完璧<rt>かんぺき</rt></ruby>な Lie and lie", "plain": "誰も ハリボテと 知るよしもない 完璧な Lie and lie", "pron": "다레모 하리보테토 시루요시모나이 칸페키나 라이 앤드 라이", "ko": "아무도 속이 빈 가짜인 줄 알 리가 없어, 완벽한 거짓말", "note": "<strong>ハリボテ</strong> = 겉만 번지르르한 가짜. <strong>知るよしもない</strong> = '알 리가 없다'(よし = 방법·수단)."}, {"id": 6, "audio": "audio/d3_06.mp3", "lv": "N3", "yg": "それ以外", "tag": "それ以外", "exprJa": "それ以外", "exprKo": "그것 말고·그 외", "jp": "<ruby>怪<rt>あや</rt></ruby>しい おかしい それ<ruby>以外<rt>いがい</rt></ruby>なにも<ruby>感<rt>かん</rt></ruby>じられない<ruby>私<rt>わたし</rt></ruby>", "plain": "怪しい おかしい それ以外なにも感じられない私", "pron": "아야시이 오카시이 소레이가이 나니모 칸지라레나이 와타시", "ko": "수상해, 이상해, 그것 말고는 아무것도 느껴지지 않는 나", "note": "<strong>それ以外(いがい)</strong> = 그 외, 그것 말고. 感じられない는 感じる의 가능형 부정('느껴지지 않는다')."}, {"id": 7, "audio": "audio/d3_07.mp3", "lv": "N2", "yg": "デマカセ", "tag": "デマカセ", "exprJa": "デマカセ", "exprKo": "헛소리·거짓말", "jp": "<ruby>早<rt>はや</rt></ruby>くデマカセに<ruby>気<rt>き</rt></ruby>づいて <ruby>騙<rt>だま</rt></ruby>してたわけに<ruby>気<rt>き</rt></ruby>づいて", "plain": "早くデマカセに気づいて 騙してたわけに気づいて", "pron": "하야쿠 데마카세니 키즈이테 다마시테타 와케니 키즈이테", "ko": "어서 헛소리인 걸 눈치채고, 속여 온 속내도 알아차려", "note": "<strong>デマカセ</strong> = 터무니없는 거짓말. <strong>気づく</strong> = 눈치채다. 騙してたわけ = '속여 온 속셈/이유'."}, {"id": 8, "audio": "audio/d3_08.mp3", "lv": "N3", "yg": "目を覚ます", "tag": "目を覚ます", "exprJa": "目を覚ます", "exprKo": "눈을 뜨다·정신을 차리다", "jp": "<ruby>目<rt>め</rt></ruby>を<ruby>覚<rt>さ</rt></ruby>まして <ruby>笑<rt>わら</rt></ruby>って one more time", "plain": "目を覚まして 笑って one more time", "pron": "메오 사마시테 와랏테 원 모어 타임", "ko": "눈을 뜨고 웃어, 한 번 더", "note": "<strong>目を覚ます(めをさます)</strong> = 잠에서 깨다, 정신을 차리다. 笑って는 笑う의 て형."}], "quiz": [{"q": "「偏見を前にピュアも正義もあったもんじゃない」の「〜もんじゃない」の意味は?", "opts": ["~할 수 있다", "~할 게 못 된다", "~하고 싶다", "~해도 된다"], "ans": 1, "exp": "〜もんじゃない = 있을 수가 없다, ~할 게 못 된다!"}, {"q": "「わがまま放題」の「〜放題」の意味は?", "opts": ["마음껏 ~하기", "전혀 ~하지 않기", "~한 척하기", "~할 때까지"], "ans": 0, "exp": "名詞·ます형 + 放題 = 마음껏 ~하기 (食べ放題 = 무한리필)."}, {"q": "「別にかまわない」の意味は?", "opts": ["매우 화난다", "꼭 해야 한다", "딱히 상관없다", "절대 안 된다"], "ans": 2, "exp": "別に〜ない = 딱히 ~않다."}, {"q": "「知るよしもない」の意味は?", "opts": ["이미 알고 있다", "알 리가 없다", "알고 싶어 한다", "물어봐야 한다"], "ans": 1, "exp": "知るよしもない = 알 리가 없다, 알 도리가 없다."}]}
+  {"key": "d3", "kind": "원곡 가사", "metaPill": "원곡 가사 1:1 · 8문장", "label": "DAY 03 · 노래 (ノーダウト)", "badge": "♪ DAY 03 · SONG 편", "sub": "노래 하루 · 공식 인터뷰/토크 하루! 번갈아 배우는 초급~중급 8문장<br>DAY 3 곡: <b>ノーダウト</b> · Official髭男dism (フジテレビ月9ドラマ『コンフィデンスマンJP』주제가)", "videoId": "EHw005ZqCXk", "kDone": "hige_d3_done", "kBm": "hige_d3_bm", "kQuiz": "hige_d3_quiz", "segs": {"1": [18, 23.5], "2": [24, 29.5], "3": [30, 36.5], "4": [37, 42.5], "5": [43, 49.5], "6": [94, 101.5], "7": [132, 142.5], "8": [142, 147.5]}, "lines": [{"id": 1, "audio": "audio/d3_01.mp3", "lv": "N3", "yg": "噂話", "tag": "噂話", "exprJa": "噂話", "exprKo": "소문·뜬소문", "jp": "まるで<ruby>魔法<rt>まほう</rt></ruby>のように<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>まってく<ruby>噂話<rt>うわさばなし</rt></ruby>", "plain": "まるで魔法のように簡単に広まってく噂話", "pron": "마루데 마호-노 요-니 칸탄니 히로맛테쿠 우와사바나시", "ko": "마치 마법처럼 쉽게 퍼져 나가는 소문", "note": "<strong>噂話(うわさばなし)</strong> = 소문, 뜬소문. 広まってく는 広まっていく의 줄임('퍼져 간다')."}, {"id": 2, "audio": "audio/d3_02.mp3", "lv": "N2", "yg": "もんじゃない", "tag": "〜もんじゃない", "exprJa": "〜もんじゃない", "exprKo": "~한 게 아니다", "jp": "<ruby>偏見<rt>へんけん</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>にピュアも<ruby>正義<rt>せいぎ</rt></ruby>もあったもんじゃない", "plain": "偏見を前にピュアも正義もあったもんじゃない", "pron": "헨켄오 마에니 퓨어모 세이기모 앗타몬쟈나이", "ko": "편견 앞에서는 순수도 정의도 있을 수가 없어", "note": "<strong>〜もんじゃない</strong>는 〜ものじゃない의 구어형으로 '~할 게 못 된다, ~일 수 없다'는 강한 부정이에요."}, {"id": 3, "audio": "audio/d3_03.mp3", "lv": "N3", "yg": "放題", "tag": "〜放題", "exprJa": "〜放題", "exprKo": "마음껏 ~하기", "jp": "<ruby>仕方<rt>しかた</rt></ruby>ない どうしようもない そう<ruby>言<rt>い</rt></ruby>ってわがまま<ruby>放題<rt>ほうだい</rt></ruby><ruby>大人<rt>おとな</rt></ruby>たち", "plain": "仕方ない どうしようもない そう言ってわがまま放題大人たち", "pron": "시카타나이 도-시요-모나이 소- 잇테 와가마마 호-다이 오토나타치", "ko": "어쩔 수 없다, 어떻게 할 수도 없다고 말하며 제멋대로인 어른들", "note": "<strong>わがまま放題</strong> = 제멋대로 하기. 名詞·ます형 + 放題 = '마음껏 ~하기'(食べ放題 = 무한리필)."}, {"id": 4, "audio": "audio/d3_04.mp3", "lv": "N3", "yg": "別にかまわない", "tag": "別にかまわない", "exprJa": "別にかまわない", "exprKo": "딱히 상관없다", "jp": "どうぞご<ruby>自由<rt>じゆう</rt></ruby>に <ruby>嫌<rt>きら</rt></ruby>ってくれて<ruby>別<rt>べつ</rt></ruby>にかまわない", "plain": "どうぞご自由に 嫌ってくれて別にかまわない", "pron": "도-조 고지유-니 키랏테쿠레테 베츠니 카마와나이", "ko": "마음껏 미워해도 별로 상관없어", "note": "<strong>別に〜ない</strong> = 딱히 ~않다. <strong>〜てくれて</strong>는 '~해 주고서', 여기선 '미워해 줘도'라는 뉘앙스예요."}, {"id": 5, "audio": "audio/d3_05.mp3", "lv": "N2", "yg": "知るよしもない", "tag": "知るよしもない", "exprJa": "知るよしもない", "exprKo": "알 리가 없다", "jp": "<ruby>誰<rt>だれ</rt></ruby>も ハリボテと <ruby>知<rt>し</rt></ruby>るよしもない <ruby>完璧<rt>かんぺき</rt></ruby>な Lie and lie", "plain": "誰も ハリボテと 知るよしもない 完璧な Lie and lie", "pron": "다레모 하리보테토 시루요시모나이 칸페키나 라이 앤드 라이", "ko": "아무도 속이 빈 가짜인 줄 알 리가 없어, 완벽한 거짓말", "note": "<strong>ハリボテ</strong> = 겉만 번지르르한 가짜. <strong>知るよしもない</strong> = '알 리가 없다'(よし = 방법·수단)."}, {"id": 6, "audio": "audio/d3_06.mp3", "lv": "N3", "yg": "それ以外", "tag": "それ以外", "exprJa": "それ以外", "exprKo": "그것 말고·그 외", "jp": "<ruby>怪<rt>あや</rt></ruby>しい おかしい それ<ruby>以外<rt>いがい</rt></ruby>なにも<ruby>感<rt>かん</rt></ruby>じられない<ruby>私<rt>わたし</rt></ruby>", "plain": "怪しい おかしい それ以外なにも感じられない私", "pron": "아야시이 오카시이 소레이가이 나니모 칸지라레나이 와타시", "ko": "수상해, 이상해, 그것 말고는 아무것도 느껴지지 않는 나", "note": "<strong>それ以外(いがい)</strong> = 그 외, 그것 말고. 感じられない는 感じる의 가능형 부정('느껴지지 않는다')."}, {"id": 7, "audio": "audio/d3_07.mp3", "lv": "N2", "yg": "デマカセ", "tag": "デマカセ", "exprJa": "デマカセ", "exprKo": "헛소리·거짓말", "jp": "<ruby>早<rt>はや</rt></ruby>くデマカセに<ruby>気<rt>き</rt></ruby>づいて <ruby>騙<rt>だま</rt></ruby>してたわけに<ruby>気<rt>き</rt></ruby>づいて", "plain": "早くデマカセに気づいて 騙してたわけに気づいて", "pron": "하야쿠 데마카세니 키즈이테 다마시테타 와케니 키즈이테", "ko": "어서 헛소리인 걸 눈치채고, 속여 온 속내도 알아차려", "note": "<strong>デマカセ</strong> = 터무니없는 거짓말. <strong>気づく</strong> = 눈치채다. 騙してたわけ = '속여 온 속셈/이유'."}, {"id": 8, "audio": "audio/d3_08.mp3", "lv": "N3", "yg": "目を覚ます", "tag": "目を覚ます", "exprJa": "目を覚ます", "exprKo": "눈을 뜨다·정신을 차리다", "jp": "<ruby>目<rt>め</rt></ruby>を<ruby>覚<rt>さ</rt></ruby>まして <ruby>笑<rt>わら</rt></ruby>って one more time", "plain": "目を覚まして 笑って one more time", "pron": "메오 사마시테 와랏테 원 모어 타임", "ko": "눈을 뜨고 웃어, 한 번 더", "note": "<strong>目を覚ます(めをさます)</strong> = 잠에서 깨다, 정신을 차리다. 笑って는 笑う의 て형."}], "quiz": [{"q": "「偏見を前にピュアも正義もあったもんじゃない」の「〜もんじゃない」の意味は?", "opts": ["~할 수 있다", "~할 게 못 된다", "~하고 싶다", "~해도 된다"], "ans": 1, "exp": "〜もんじゃない = 있을 수가 없다, ~할 게 못 된다!"}, {"q": "「わがまま放題」の「〜放題」の意味は?", "opts": ["마음껏 ~하기", "전혀 ~하지 않기", "~한 척하기", "~할 때까지"], "ans": 0, "exp": "名詞·ます형 + 放題 = 마음껏 ~하기 (食べ放題 = 무한리필)."}, {"q": "「別にかまわない」の意味は?", "opts": ["매우 화난다", "꼭 해야 한다", "딱히 상관없다", "절대 안 된다"], "ans": 2, "exp": "別に〜ない = 딱히 ~않다."}, {"q": "「知るよしもない」の意味は?", "opts": ["이미 알고 있다", "알 리가 없다", "알고 싶어 한다", "물어봐야 한다"], "ans": 1, "exp": "知るよしもない = 알 리가 없다, 알 도리가 없다."}]}
 ];
 let currentHigeIdx = HIGE_DAYS.length - 1;
 const higeSelect = document.getElementById("daySelect");
@@ -839,7 +851,7 @@ let ytReady = false;
 var ytLoopOn = true;
 var ytActiveSeg = null;
 let ytLoopTimer = null;
-window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"1": [17,22],"2": [24,29],"3": [29,35],"4": [36,42],"5": [43,50],"6": [134,141],"7": [212,221],"8": [222,227]};
+window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"1": [18,23.5],"2": [24,29.5],"3": [30,36.5],"4": [37,42.5],"5": [43,49.5],"6": [94,101.5],"7": [132,142.5],"8": [142,147.5]};
 
 function stopCardAudio() {
   try { if (typeof audio !== 'undefined' && audio) audio.pause(); if (typeof seqQueue !== 'undefined') seqQueue = []; } catch (e) {}
@@ -1008,8 +1020,8 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
       <div class="lec-ptop">
         <button class="lec-play" id="lecPlayBtn" type="button">▶</button>
         <div style="flex:1;min-width:0">
-          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (2:11)</div>
-          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">2:11</span></div>
+          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (2:34)</div>
+          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">2:34</span></div>
         </div>
       </div>
       <div class="lec-bar-wrap" id="lecBarWrap"><div class="lec-bar-bg"><div class="lec-bar-fill" id="lecBarFill"></div></div></div>
@@ -1031,7 +1043,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     <div class="lec-cards">
       <div class="lec-card" id="lecCard1">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 1 · #2</span><button class="lec-jump" data-lecjump="1" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-head"><span class="lec-badge">POINT 1 · #2</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="1" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="1" type="button">강의 듣기 ▶</button></span></div>
         <div class="lec-jp"><ruby>偏見<rt>へんけん</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>にピュアも<ruby>正義<rt>せいぎ</rt></ruby>もあった<span class="lec-hl">もんじゃない<svg class="lec-mark" viewBox="0 0 130 12" preserveAspectRatio="none"><path d="M2,8 Q44,2 86,7 T128,5"/></svg></span></div>
         <div class="lec-ko">편견 앞에서는 순수도 정의도 있을 수가 없어</div>
         <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b><ruby>偏見<rt>へんけん</rt></ruby></b> = 편견. <b>〜もんじゃない</b>(=ものじゃない) = “~할 게 못 된다, 있을 수가 없다”. <b>あったもんじゃない</b> = 전혀 있을 수 없다!</div></div>
@@ -1039,7 +1051,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
       </div>
       <div class="lec-card" id="lecCard2">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 2 · #4</span><button class="lec-jump" data-lecjump="2" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-head"><span class="lec-badge">POINT 2 · #4</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="2" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="2" type="button">강의 듣기 ▶</button></span></div>
         <div class="lec-jp">どうぞご<ruby>自由<rt>じゆう</rt></ruby>に <ruby>嫌<rt>きら</rt></ruby>ってくれて<span class="lec-hl"><ruby>別<rt>べつ</rt></ruby>にかまわない<svg class="lec-mark" viewBox="0 0 150 12" preserveAspectRatio="none"><path d="M2,8 Q48,2 96,7 T148,5"/></svg></span></div>
         <div class="lec-ko">마음껏 미워해도 별로 상관없어</div>
         <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b><ruby>別<rt>べつ</rt></ruby>に〜ない</b> = “딱히 ~않다”. <b>〜てくれて</b>는 “~해 줘서/줘도”. <b>かまわない</b> = 상관없다, 괜찮다.</div></div>
@@ -1047,9 +1059,9 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
       </div>
       <div class="lec-card" id="lecCard3">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 3 · #5</span><button class="lec-jump" data-lecjump="3" type="button">이 부분 듣기 ▶</button></div>
-        <div class="lec-jp"><ruby>誰<rt>だれ</rt></ruby>も ハリボテと <span class="lec-hl"><ruby>知<rt>し</rt></ruby>るよしもない<svg class="lec-mark" viewBox="0 0 140 12" preserveAspectRatio="none"><path d="M2,8 Q46,2 92,7 T138,5"/></svg></span></div>
-        <div class="lec-ko">아무도 속이 빈 가짜인 줄 알 리가 없어</div>
+        <div class="lec-head"><span class="lec-badge">POINT 3 · #5</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="3" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="3" type="button">강의 듣기 ▶</button></span></div>
+        <div class="lec-jp"><ruby>誰<rt>だれ</rt></ruby>も ハリボテと <span class="lec-hl"><ruby>知<rt>し</rt></ruby>るよしもない<svg class="lec-mark" viewBox="0 0 140 12" preserveAspectRatio="none"><path d="M2,8 Q46,2 92,7 T138,5"/></svg></span> <ruby>完璧<rt>かんぺき</rt></ruby>な Lie and lie</div>
+        <div class="lec-ko">아무도 속이 빈 가짜인 줄 알 리가 없어, 완벽한 거짓말</div>
         <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b>ハリボテ</b> = 겉만 번지르르한 가짜. <b><ruby>知<rt>し</rt></ruby>るよしもない</b> = “알 리가 없다, 알 도리가 없다”. 사전형 + <b>よしもない</b>!</div></div>
         <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b>そんなこと、<ruby>知<rt>し</rt></ruby>るよしもない</b><span>그런 건 알 리가 없어</span></div><div class="lec-exi"><b><ruby>結果<rt>けっか</rt></ruby>はまだ<ruby>知<rt>し</rt></ruby>るよしもない</b><span>결과는 아직 알 수 없어</span></div></div>
       </div>
@@ -1057,21 +1069,23 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
   </div>
 </div>
 <audio id="lecAudio" src="audio/d3-lecture.mp3" preload="metadata"></audio>
+<audio id="lecExprAudio" preload="none"></audio>
 <script>
 (function(){
   const SECS = [
     { idx: 0, start: 0.0, label: "인트로 · 오늘의 핵심 3가지" },
-    { idx: 1, start: 17.87, exAt: 54.3, label: "① 〜もんじゃない (~할 게 못 된다)" },
-    { idx: 2, start: 57.82, exAt: 88.65, label: "② 嫌ってくれて別にかまわない (미워해도 상관없다)" },
-    { idx: 3, start: 93.68, exAt: 123.78, label: "③ 知るよしもない (알 리가 없다)" }
+    { idx: 1, start: 17.87, exAt: 56.85, label: "① 〜もんじゃない (~할 게 못 된다)" },
+    { idx: 2, start: 65.47, exAt: 98.85, label: "② 嫌ってくれて別にかまわない (미워해도 상관없다)" },
+    { idx: 3, start: 108.98, exAt: 141.63, label: "③ 知るよしもない (알 리가 없다)" }
   ];
-  const TOTAL = 131.48;
+  const TOTAL = 154.43;
   const modal = document.getElementById("lecModal");
   const openBtn = document.getElementById("lecOpenBtn");
   const closeBtn = document.getElementById("lecCloseBtn");
   const lecSheetEl = document.getElementById("lecSheet");
   const lecHdrEl = modal ? modal.querySelector(".lec-hdr") : null;
   const lecA = document.getElementById("lecAudio");
+  const exprA = document.getElementById("lecExprAudio");
   const playBtn = document.getElementById("lecPlayBtn");
   const nowEl = document.getElementById("lecNow");
   const curEl = document.getElementById("lecCur");
@@ -1083,11 +1097,13 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
   let lastIdx = -1;
 
   function fmt(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+  function stopExpr(){ try { if (exprA) { exprA.pause(); exprA.currentTime = 0; } } catch(e){} document.querySelectorAll(".lec-expr").forEach(b => b.classList.remove("playing")); }
   function pauseOthers(){
     try { if (typeof stopCardAudio === "function") stopCardAudio(); } catch(e){}
     try { if (typeof player !== "undefined" && player && player.pause) player.pause(); } catch(e){}
     try { if (typeof playingId !== "undefined") { playingId = null; if (typeof renderCards === "function") renderCards(); } } catch(e){}
     try { if (typeof ytPlayer !== "undefined" && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){}
+    stopExpr();
   }
   let lecAutoCloseTimer = null;
   function cancelLecAutoClose(){ if (lecAutoCloseTimer) { clearTimeout(lecAutoCloseTimer); lecAutoCloseTimer = null; } }
@@ -1097,6 +1113,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     cancelLecAutoClose();
     modal.classList.remove("open");
     try { lecA.pause(); } catch(e){}
+    stopExpr();
   }
   window.addEventListener("resize", syncLecHdrH);
   if (lecSheetEl) {
@@ -1157,6 +1174,20 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     if (!s) return;
     pauseOthers(); lecA.currentTime = s.start + 0.05; lecA.play().catch(()=>{}); lastIdx = -1; update();
   }));
+  document.querySelectorAll("[data-lecexpr]").forEach(btn => btn.addEventListener("click", () => {
+    const n = Number(btn.dataset.lecexpr);
+    if (!n) return;
+    cancelLecAutoClose();
+    pauseOthers();
+    try { lecA.pause(); } catch(e){}
+    document.querySelectorAll(".lec-expr").forEach(b => b.classList.remove("playing"));
+    exprA.src = "audio/lec-expr-" + n + ".mp3";
+    try { exprA.currentTime = 0; } catch(e){}
+    btn.classList.add("playing");
+    exprA.play().catch(() => btn.classList.remove("playing"));
+  }));
+  exprA.addEventListener("ended", () => { document.querySelectorAll(".lec-expr").forEach(b => b.classList.remove("playing")); });
+  exprA.addEventListener("pause", () => { document.querySelectorAll(".lec-expr").forEach(b => b.classList.remove("playing")); });
   const _sel = document.getElementById("daySelect");
   if (_sel) _sel.addEventListener("change", refreshLecBtn);
   ["btnPrevDay","btnNextDay"].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener("click", refreshLecBtn); });
